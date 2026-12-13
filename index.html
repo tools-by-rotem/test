@@ -1,398 +1,349 @@
+
 <!DOCTYPE html>
 <html lang="he" dir="rtl">
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>התאמת קורות חיים לסורקים אוטומטיים (ATS) | Tools by Rotem</title>
-<meta name="description" content="בדקו את התאמת קורות החיים לדרישות המשרה באמצעות ניתוח מילות מפתח. הכלי מעבד את קובץ ה-PDF מקומית בדפדפן ומציג מילות מפתח שנמצאו ושחסרות.">
-<link rel="canonical" href="https://tools-by-rotem.github.io/webtools/resume-scanner">
-<link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex,nofollow">
+    <title>חישוב נפח חיפוש בגוגל | Tools by Rotem</title>
+    <meta name="description" content="בדקו את נפח החיפוש החודשי של מילות מפתח בגוגל לפי מדינה. קבלו נתוני נפח חיפוש, עלות לקליק ורמת תחרותיות.">
+    <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/google-search-volume">
+    <link rel="icon" type="image/x-icon" href="/webtools/site-favicon.ico">
 
-<style>
-* {
-    box-sizing: border-box;
-}
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
 
-body {
-    font-family: Arial, sans-serif;
-    margin: 0;
-    padding: 0;
-    background-color: #f0f2f5;
-    direction: rtl;
-    color: #333;
-}
+        html, body {
+            min-height: 100%;
+            font-family: 'Roboto', Arial, sans-serif;
+            background-color: #f5f5f5;
+            direction: rtl;
+        }
 
-.main-header {
-    background-color: #2d3436;
-    color: white;
-    padding: 1rem 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-}
+        body {
+            display: flex;
+            flex-direction: column;
+        }
 
-.header-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
+        .main-header {
+            background-color: #2d3436;
+            color: white;
+            padding: 1rem 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            width: 100%;
+        }
 
-.logo img {
-    height: 60px;
-    width: auto;
-}
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
 
-.container {
-    max-width: 800px;
-    margin: 40px auto;
-    padding: 25px;
-    background-color: #fff;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
-    text-align: right;
-}
+        .logo img {
+            height: 60px;
+            width: auto;
+        }
 
-h1 {
-    font-size: 24px;
-    margin: 0 0 15px;
-    color: #333;
-}
+        .container {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 1rem;
+            background-color: #f5f5f5;
+            width: 100%;
+        }
 
-.intro {
-    line-height: 1.7;
-    color: #555;
-    margin-bottom: 20px;
-}
+        .content {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            width: 100%;
+            max-width: 480px;
+            text-align: center;
+        }
 
-form {
-    display: flex;
-    flex-direction: column;
-}
+        h1 {
+            color: #4285F4;
+            font-size: 24px;
+            margin-bottom: 15px;
+        }
 
-label {
-    font-size: 16px;
-    font-weight: 600;
-    margin-top: 20px;
-    color: #444;
-}
+        .intro {
+            color: #555;
+            font-size: 15px;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
 
-input[type="file"] {
-    margin-top: 10px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    width: 100%;
-    background: #fff;
-}
+        form {
+            margin-top: 20px;
+            text-align: right;
+        }
 
-textarea {
-    margin-top: 10px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    resize: vertical;
-    min-height: 150px;
-    font-size: 16px;
-    font-family: Arial, sans-serif;
-    line-height: 1.6;
-}
+        label {
+            display: block;
+            margin: 15px 0 7px;
+            font-size: 14px;
+            font-weight: bold;
+            color: #0F9D58;
+        }
 
-input:focus,
-textarea:focus {
-    outline: 2px solid #0984e3;
-    outline-offset: 1px;
-}
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            font-size: 16px;
+            background-color: white;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
 
-button {
-    margin-top: 20px;
-    padding: 13px;
-    background-color: #28a745;
-    color: #fff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: 600;
-    transition: background-color 0.3s, box-shadow 0.3s;
-}
+        input:focus, select:focus {
+            outline: none;
+            border-color: #4285F4;
+            box-shadow: 0 2px 10px rgba(66, 133, 244, 0.2);
+        }
 
-button:hover {
-    background-color: #218838;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-}
+        button {
+            padding: 12px 20px;
+            background-color: #4285F4;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
 
-button:disabled {
-    background-color: #999;
-    cursor: not-allowed;
-    box-shadow: none;
-}
+        button:hover {
+            background-color: #357AE8;
+            box-shadow: 0 4px 12px rgba(66, 133, 244, 0.3);
+        }
 
-.privacy-note {
-    margin-top: 15px;
-    padding: 12px;
-    background-color: #f1f8f4;
-    border-right: 4px solid #28a745;
-    border-radius: 4px;
-    font-size: 14px;
-    line-height: 1.6;
-    color: #444;
-}
+        button:disabled {
+            background-color: #9aa9bd;
+            cursor: not-allowed;
+            box-shadow: none;
+        }
 
-.status-message {
-    display: none;
-    margin-top: 20px;
-    padding: 12px;
-    border-radius: 5px;
-    line-height: 1.6;
-}
+        .status-message {
+            display: none;
+            margin-top: 20px;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 14px;
+            line-height: 1.6;
+            text-align: right;
+        }
 
-.status-message.error {
-    display: block;
-    background-color: #fff0f0;
-    border: 1px solid #e5b5b5;
-    color: #9b2222;
-}
+        .status-message.info {
+            display: block;
+            color: #24577d;
+            background-color: #eef5fc;
+            border: 1px solid #b8d4ed;
+        }
 
-.status-message.info {
-    display: block;
-    background-color: #eef5fc;
-    border: 1px solid #b8d4ed;
-    color: #24577d;
-}
+        .status-message.error {
+            display: block;
+            color: #9b2222;
+            background-color: #fff0f0;
+            border: 1px solid #e5b5b5;
+        }
 
-#result {
-    display: none;
-    margin-top: 30px;
-}
+        .result {
+            display: none;
+            margin-top: 25px;
+            text-align: center;
+        }
 
-.result-heading {
-    font-size: 21px;
-    margin-bottom: 18px;
-    color: #333;
-}
+        .result-title {
+            color: #555;
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
 
-.score-card {
-    background-color: #f7f9fb;
-    border: 1px solid #e1e6eb;
-    border-radius: 8px;
-    padding: 22px;
-    text-align: center;
-}
+        .volume-number {
+            color: #2d3436;
+            font-size: 42px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
 
-.score-number {
-    font-size: 42px;
-    font-weight: bold;
-    color: #2d3436;
-    margin-bottom: 8px;
-}
+        .volume-caption {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
 
-.score-description {
-    color: #555;
-    font-size: 15px;
-}
+        .metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 20px;
+        }
 
-.progress-track {
-    width: 100%;
-    height: 13px;
-    background-color: #e2e6ea;
-    border-radius: 10px;
-    margin-top: 18px;
-    overflow: hidden;
-}
+        .metric-card {
+            background-color: #f7f9fb;
+            border: 1px solid #e5e9ed;
+            border-radius: 8px;
+            padding: 15px 10px;
+        }
 
-.progress-fill {
-    height: 100%;
-    width: 0;
-    background-color: #28a745;
-    border-radius: 10px;
-    transition: width 0.5s ease;
-}
+        .metric-label {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
 
-.result-summary {
-    margin-top: 15px;
-    color: #555;
-    text-align: center;
-    line-height: 1.6;
-}
+        .metric-value {
+            color: #2d3436;
+            font-size: 20px;
+            font-weight: bold;
+        }
 
-.keyword-section {
-    margin-top: 22px;
-    padding: 18px;
-    border: 1px solid #e1e6eb;
-    border-radius: 8px;
-    background-color: #fff;
-}
+        .result-keyword {
+            color: #4285F4;
+            font-weight: bold;
+            margin-bottom: 15px;
+            overflow-wrap: anywhere;
+        }
 
-.keyword-section h3 {
-    font-size: 17px;
-    margin: 0 0 12px;
-}
+        .data-note {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+            text-align: right;
+        }
 
-.keyword-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-}
+        .privacy-note {
+            color: #777;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
 
-.keyword-tag {
-    display: inline-block;
-    padding: 7px 11px;
-    border-radius: 20px;
-    font-size: 14px;
-    line-height: 1.3;
-}
+        .main-footer {
+            background-color: #2d3436;
+            color: white;
+            padding: 3rem 0 1.5rem;
+            margin-top: 4rem;
+        }
 
-.keyword-tag.found {
-    background-color: #e5f5e9;
-    color: #176b32;
-    border: 1px solid #b8e2c2;
-}
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
 
-.keyword-tag.missing {
-    background-color: #fff0e8;
-    color: #9a461e;
-    border: 1px solid #f0c7ae;
-}
+        .footer-section {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: flex-start;
+        }
 
-.empty-list {
-    color: #777;
-    font-size: 14px;
-    line-height: 1.6;
-}
+        .footer-section p {
+            color: white;
+            margin-bottom: 1rem;
+            font-weight: bold;
+        }
 
-.recommendations {
-    margin-top: 22px;
-    padding: 18px;
-    background-color: #f7f9fb;
-    border-radius: 8px;
-    border: 1px solid #e1e6eb;
-}
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
 
-.recommendations h3 {
-    margin: 0 0 12px;
-    font-size: 17px;
-}
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
 
-.recommendations ul {
-    margin: 0;
-    padding-right: 20px;
-    line-height: 1.8;
-    color: #555;
-}
+        .footer-section a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
 
-.disclaimer {
-    margin-top: 20px;
-    padding: 14px;
-    background-color: #fff8e8;
-    border-right: 4px solid #e5a52e;
-    border-radius: 4px;
-    font-size: 14px;
-    line-height: 1.7;
-    color: #59491f;
-}
+        .footer-section a:hover {
+            color: #0984e3;
+        }
 
-.main-footer {
-    background-color: #2d3436;
-    color: white;
-    padding: 3rem 0 1.5rem;
-    margin-top: 4rem;
-}
+        .social-icons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-right: -4px;
+        }
 
-.footer-container {
-    max-width: 1200px;
-    margin: 0 auto;
-    padding: 0 2rem;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
-}
+        .social-icons img {
+            width: 24px;
+            height: 24px;
+            transition: opacity 0.3s ease;
+        }
 
-.footer-section {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: flex-start;
-}
+        .social-icons a:hover img {
+            opacity: 0.8;
+        }
 
-.footer-section p {
-    color: white;
-    margin-bottom: 1rem;
-    font-weight: bold;
-}
+        .footer-bottom {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid #444;
+        }
 
-.footer-section ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
+        .footer-bottom p {
+            margin: 0;
+        }
 
-.footer-section ul li {
-    margin-bottom: 0.5rem;
-}
+        @media screen and (max-width: 768px) {
+            .content {
+                padding: 25px 20px;
+            }
 
-.footer-section a {
-    color: #ddd;
-    text-decoration: none;
-    transition: color 0.3s ease;
-}
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
 
-.footer-section a:hover {
-    color: #0984e3;
-}
+            .footer-section {
+                align-items: center;
+            }
 
-.social-icons {
-    display: flex;
-    gap: 1rem;
-    justify-content: center;
-    margin-right: -4px;
-}
+            .footer-section ul {
+                width: 100%;
+                padding: 0;
+            }
 
-.social-icons img {
-    width: 24px;
-    height: 24px;
-    transition: opacity 0.3s ease;
-}
+            .footer-section ul li {
+                display: block;
+                margin-bottom: 10px;
+            }
 
-.social-icons a:hover img {
-    opacity: 0.8;
-}
+            .social-icons {
+                justify-content: center;
+            }
+        }
+    </style>
 
-.footer-bottom {
-    text-align: center;
-    margin-top: 2rem;
-    padding-top: 1rem;
-    border-top: 1px solid #444;
-}
-
-.footer-bottom p {
-    margin: 0;
-}
-
-@media (max-width: 600px) {
-    .container {
-        margin: 20px 12px;
-        padding: 18px;
-    }
-
-    .header-container {
-        padding: 0 1rem;
-    }
-
-    .score-number {
-        font-size: 36px;
-    }
-
-    .footer-container {
-        padding: 0 1.2rem;
-    }
-}
-</style>
-
-<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 </head>
 
 <body>
@@ -407,100 +358,127 @@ button:disabled {
 
 <main class="container">
 
-    <h1>התאמת קורות חיים לסורקים אוטומטיים (ATS)</h1>
+    <div class="content">
 
-    <p class="intro">
-        רוצים לבדוק עד כמה קורות החיים שלכם כוללים את מילות המפתח שמופיעות בדרישות המשרה?
-        העלו את קובץ קורות החיים והזינו את תיאור המשרה כדי לקבל ניתוח של מילות המפתח שנמצאו ושל אלו שכדאי לבדוק.
-    </p>
+        <h1>חישוב נפח חיפוש בגוגל</h1>
 
-    <form id="atsForm">
+        <p class="intro">
+            בדקו כמה פעמים בממוצע מחפשים מילת מפתח בגוגל מדי חודש.
+            בחרו מדינה והזינו את מילת המפתח שתרצו לבדוק.
+        </p>
 
-        <label for="resume">העלו את קובץ ה-PDF של קורות החיים שלכם:</label>
-        <input type="file" id="resume" accept=".pdf,application/pdf" required>
+        <form id="searchVolumeForm">
 
-        <label for="jobDescription">הזינו את דרישות המשרה:</label>
-        <textarea
-            id="jobDescription"
-            placeholder="הזינו כאן את תיאור המשרה או את דרישות התפקיד..."
-            required
-        ></textarea>
-
-        <button type="submit" id="analyzeButton">בדיקת התאמה</button>
-
-    </form>
-
-    <div class="privacy-note">
-        <strong>הפרטיות שלכם חשובה:</strong>
-        קובץ קורות החיים מעובד ישירות בדפדפן שלכם ואינו נשלח לשרת.
-    </div>
-
-    <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
-
-    <section id="result" aria-live="polite">
-
-        <h2 class="result-heading">תוצאות ניתוח מילות המפתח</h2>
-
-        <div class="score-card">
-
-            <div class="score-number" id="scoreNumber">0%</div>
-
-            <div class="score-description">
-                שיעור מילות המפתח מדרישות המשרה שנמצאו בקורות החיים
-            </div>
-
-            <div
-                class="progress-track"
-                role="progressbar"
-                aria-label="שיעור מילות המפתח שנמצאו"
-                aria-valuemin="0"
-                aria-valuemax="100"
-                aria-valuenow="0"
-                id="progressTrack"
+            <label for="keyword">מילת מפתח:</label>
+            <input
+                type="text"
+                id="keyword"
+                name="keyword"
+                placeholder="לדוגמה: קידום אתרים"
+                maxlength="150"
+                autocomplete="off"
+                required
             >
-                <div class="progress-fill" id="progressFill"></div>
+
+            <label for="country">מדינה:</label>
+            <select id="country" name="country">
+                <option value="IL" selected>ישראל</option>
+                <option value="US">ארצות הברית</option>
+                <option value="GB">בריטניה</option>
+                <option value="CA">קנדה</option>
+                <option value="AU">אוסטרליה</option>
+                <option value="DE">גרמניה</option>
+                <option value="FR">צרפת</option>
+                <option value="ES">ספרד</option>
+                <option value="IT">איטליה</option>
+                <option value="NL">הולנד</option>
+                <option value="BE">בלגיה</option>
+                <option value="CH">שוויץ</option>
+                <option value="AT">אוסטריה</option>
+                <option value="IE">אירלנד</option>
+                <option value="NZ">ניו זילנד</option>
+                <option value="PT">פורטוגל</option>
+                <option value="SE">שוודיה</option>
+                <option value="NO">נורווגיה</option>
+                <option value="DK">דנמרק</option>
+                <option value="FI">פינלנד</option>
+                <option value="PL">פולין</option>
+                <option value="CZ">צ'כיה</option>
+                <option value="GR">יוון</option>
+                <option value="HU">הונגריה</option>
+                <option value="HR">קרואטיה</option>
+                <option value="UA">אוקראינה</option>
+                <option value="TR">טורקיה</option>
+                <option value="SA">ערב הסעודית</option>
+                <option value="AE">איחוד האמירויות</option>
+                <option value="EG">מצרים</option>
+                <option value="ZA">דרום אפריקה</option>
+                <option value="IN">הודו</option>
+                <option value="JP">יפן</option>
+                <option value="KR">דרום קוריאה</option>
+                <option value="SG">סינגפור</option>
+                <option value="MY">מלזיה</option>
+                <option value="TH">תאילנד</option>
+                <option value="VN">וייטנאם</option>
+                <option value="ID">אינדונזיה</option>
+                <option value="PH">פיליפינים</option>
+                <option value="BR">ברזיל</option>
+                <option value="MX">מקסיקו</option>
+                <option value="AR">ארגנטינה</option>
+                <option value="CO">קולומביה</option>
+                <option value="CL">צ'ילה</option>
+                <option value="PE">פרו</option>
+                <option value="HK">הונג קונג</option>
+                <option value="TW">טייוואן</option>
+            </select>
+
+            <button type="submit" id="searchButton">
+                בדיקת נפח חיפוש
+            </button>
+
+        </form>
+
+        <div id="statusMessage" class="status-message" role="status" aria-live="polite"></div>
+
+        <section id="result" class="result" aria-live="polite">
+
+            <p class="result-title">נפח החיפוש החודשי הממוצע עבור:</p>
+
+            <p id="resultKeyword" class="result-keyword"></p>
+
+            <div id="volumeNumber" class="volume-number"></div>
+
+            <p class="volume-caption">חיפושים חודשיים ממוצעים</p>
+
+            <div class="metrics">
+
+                <div class="metric-card">
+                    <div class="metric-label">עלות ממוצעת לקליק (CPC)</div>
+                    <div id="cpcValue" class="metric-value"></div>
+                </div>
+
+                <div class="metric-card">
+                    <div class="metric-label">רמת תחרותיות</div>
+                    <div id="competitionValue" class="metric-value"></div>
+                </div>
+
             </div>
 
-            <p class="result-summary" id="resultSummary"></p>
+            <p id="dataNote" class="data-note"></p>
 
-        </div>
+        </section>
 
-        <div class="keyword-section">
+        <p class="privacy-note">
+            הנתונים מתקבלים משירות חיצוני של seodata.dev.
+            החיפוש מתבצע מול השירות ולא באמצעות חישוב הערכה מקומי.
+        </p>
 
-            <h3>מילות מפתח שנמצאו</h3>
-
-            <div id="matchedKeywords" class="keyword-list"></div>
-
-        </div>
-
-        <div class="keyword-section">
-
-            <h3>מילות מפתח שלא נמצאו</h3>
-
-            <div id="missingKeywords" class="keyword-list"></div>
-
-        </div>
-
-        <div class="recommendations">
-
-            <h3>המלצות לשיפור</h3>
-
-            <ul id="recommendationList"></ul>
-
-        </div>
-
-        <div class="disclaimer">
-            <strong>חשוב לדעת:</strong>
-            התוצאה משקפת את שיעור הכיסוי של מילות המפתח מתוך תיאור המשרה.
-            היא אינה ציון ATS רשמי ואינה בודקת התאמה מקצועית, ניסיון, איכות ניסוח או הבנה סמנטית.
-            מילה שלא נמצאה בקובץ אינה בהכרח מעידה שאין לכם את המיומנות המתאימה.
-        </div>
-
-    </section>
+    </div>
 
 </main>
 
 <footer class="main-footer">
+
     <div class="footer-container">
 
         <div class="footer-section">
@@ -513,7 +491,7 @@ button:disabled {
                     <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
                 </a>
                 <a href="https://www.tiktok.com/@rotemkanon" target="_blank" rel="noopener noreferrer">
-                    <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="Tiktok">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok">
                 </a>
             </div>
         </div>
@@ -599,95 +577,18 @@ button:disabled {
     <div class="footer-bottom">
         <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
     </div>
+
 </footer>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
-</script>
 
-<script type="module">
-import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.mjs";
-
-pdfjsLib.GlobalWorkerOptions.workerSrc =
-    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.worker.mjs";
-
-const form = document.getElementById("atsForm");
-const fileInput = document.getElementById("resume");
-const jobDescriptionInput = document.getElementById("jobDescription");
-const analyzeButton = document.getElementById("analyzeButton");
+const form = document.getElementById("searchVolumeForm");
+const keywordInput = document.getElementById("keyword");
+const countryInput = document.getElementById("country");
+const searchButton = document.getElementById("searchButton");
 const statusMessage = document.getElementById("statusMessage");
 const resultSection = document.getElementById("result");
-
-const stopWords = new Set([
-    "של", "עם", "על", "את", "או", "גם", "כי", "אם", "לא",
-    "הוא", "היא", "הם", "הן", "אני", "אנחנו", "אתם", "אתן",
-    "כל", "כמו", "בין", "עבור", "לצורך", "תוך", "ללא",
-    "אשר", "אחת", "אחד", "יותר", "מאוד", "בעל", "בעלי",
-    "בעלת", "נדרש", "נדרשת", "נדרשים", "נדרשות",
-    "חובה", "יתרון", "ניסיון", "דרישות", "תפקיד", "משרה",
-    "העבודה", "החברה", "הארגון", "המועמד", "המועמדת"
-]);
-
-function normalizeText(text) {
-    return text
-        .toLowerCase()
-        .normalize("NFKC")
-        .replace(/[\u0591-\u05C7]/g, "")
-        .replace(/[־–—]/g, " ")
-        .replace(/[^\p{L}\p{N}\s]/gu, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-}
-
-function extractKeywords(text) {
-    const normalizedText = normalizeText(text);
-    const words = normalizedText.match(/[\p{L}\p{N}]+/gu) || [];
-
-    return [...new Set(
-        words.filter(word =>
-            word.length > 1 &&
-            !stopWords.has(word)
-        )
-    )];
-}
-
-async function readPdf(file) {
-    const arrayBuffer = await file.arrayBuffer();
-    const pdfData = new Uint8Array(arrayBuffer);
-
-    const loadingTask = pdfjsLib.getDocument({
-        data: pdfData
-    });
-
-    let pdfDocument;
-
-    try {
-        pdfDocument = await loadingTask.promise;
-
-        let extractedText = "";
-
-        for (let pageNumber = 1; pageNumber <= pdfDocument.numPages; pageNumber++) {
-            const page = await pdfDocument.getPage(pageNumber);
-            const content = await page.getTextContent();
-
-            const pageText = content.items
-                .filter(item => typeof item.str === "string")
-                .map(item => item.str)
-                .join(" ");
-
-            extractedText += pageText + " ";
-
-            page.cleanup();
-        }
-
-        return extractedText;
-
-    } finally {
-        if (pdfDocument) {
-            await loadingTask.destroy();
-        }
-    }
-}
 
 function showStatus(message, type) {
     statusMessage.textContent = message;
@@ -699,205 +600,165 @@ function clearStatus() {
     statusMessage.className = "status-message";
 }
 
-function renderKeywordList(containerId, keywords, type, emptyMessage) {
-    const container = document.getElementById(containerId);
-    container.replaceChildren();
-
-    if (keywords.length === 0) {
-        const message = document.createElement("p");
-        message.className = "empty-list";
-        message.textContent = emptyMessage;
-        container.appendChild(message);
-        return;
-    }
-
-    keywords.forEach(keyword => {
-        const tag = document.createElement("span");
-        tag.className = "keyword-tag " + type;
-        tag.textContent = keyword;
-        container.appendChild(tag);
-    });
+function formatNumber(value) {
+    return new Intl.NumberFormat("he-IL").format(value);
 }
 
-function renderRecommendations(missingKeywords, score) {
-    const list = document.getElementById("recommendationList");
-    list.replaceChildren();
+function formatCurrency(value) {
+    return new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 2
+    }).format(value);
+}
 
-    const recommendations = [];
+function formatCompetition(value) {
+    if (typeof value !== "number" || !Number.isFinite(value)) {
+        return "לא זמין";
+    }
 
-    if (missingKeywords.length > 0) {
-        recommendations.push(
-            "בדקו אם מילות המפתח החסרות משקפות מיומנויות או ניסיון שיש לכם ושאפשר להוסיף לקורות החיים."
-        );
+    return Math.round(value * 100) + "%";
+}
 
-        recommendations.push(
-            "אם המונחים רלוונטיים לניסיון שלכם, נסו לשלב אותם בתיאור התפקידים, בפרויקטים או בסעיף המיומנויות."
-        );
+async function getSearchVolume(keyword, country) {
+    const params = new URLSearchParams({
+        q: keyword,
+        country: country
+    });
 
-        if (missingKeywords.length <= 8) {
-            recommendations.push(
-                "עברו על המילים הבאות ובדקו אם הן מתארות ניסיון אמיתי שלכם: " +
-                missingKeywords.join(", ") + "."
-            );
-        } else {
-            recommendations.push(
-                "התמקדו תחילה במילות המפתח החשובות ביותר לתפקיד, ולא בהוספה מלאכותית של כל מונח."
-            );
+    const url = "https://api.seodata.dev/v1/keyword?" + params.toString();
+
+    const response = await fetch(url, {
+        method: "GET",
+        headers: {
+            "Accept": "application/json"
         }
-    } else {
-        recommendations.push(
-            "כל מילות המפתח שנכללו בניתוח נמצאו בטקסט שחולץ מקורות החיים."
-        );
-    }
-
-    if (score < 50) {
-        recommendations.push(
-            "כדאי לבדוק מחדש את ההתאמה בין תיאור המשרה לקורות החיים ולוודא שהניסיון הרלוונטי שלכם מתואר בצורה ברורה."
-        );
-    } else if (score < 80) {
-        recommendations.push(
-            "עברו על המונחים שלא נמצאו ובדקו אם ניתן להוסיף מידע רלוונטי כדי לשפר את הכיסוי."
-        );
-    } else {
-        recommendations.push(
-            "כיסוי מילות המפתח גבוה, אך עדיין כדאי לוודא שקורות החיים מציגים ניסיון, הישגים ומיומנויות בצורה ברורה."
-        );
-    }
-
-    recommendations.forEach(text => {
-        const item = document.createElement("li");
-        item.textContent = text;
-        list.appendChild(item);
     });
+
+    let data;
+
+    try {
+        data = await response.json();
+    } catch {
+        throw new Error("השירות החזיר תשובה שלא ניתן לקרוא.");
+    }
+
+    if (response.status === 429) {
+        throw new Error("מכסת הבדיקות החינמית נוצלה. נסו שוב מאוחר יותר.");
+    }
+
+    if (response.status === 400) {
+        throw new Error(data.error || "הבקשה אינה תקינה. בדקו את מילת המפתח ונסו שוב.");
+    }
+
+    if (!response.ok) {
+        throw new Error(
+            data.error ||
+            "שירות נתוני החיפוש אינו זמין כרגע. נסו שוב מאוחר יותר."
+        );
+    }
+
+    if (data.found === false || data.volume === null || data.volume === undefined) {
+        return {
+            found: false,
+            keyword: keyword,
+            country: country
+        };
+    }
+
+    const volume = Number(data.volume);
+
+    if (!Number.isFinite(volume) || volume < 0) {
+        throw new Error("השירות החזיר נתוני נפח חיפוש לא תקינים.");
+    }
+
+    return {
+        found: true,
+        keyword: data.keyword || keyword,
+        country: data.country || country,
+        volume: volume,
+        cpc: data.cpc,
+        competition: data.competition,
+        cached: data.cached
+    };
 }
 
-function displayResults(matchedKeywords, missingKeywords) {
-    const totalKeywords = matchedKeywords.length + missingKeywords.length;
+function displayResult(data) {
+    document.getElementById("resultKeyword").textContent =
+        data.keyword + " (" + data.country + ")";
 
-    if (totalKeywords === 0) {
-        throw new Error("לא נמצאו מילות מפתח מתאימות בתיאור המשרה.");
+    document.getElementById("volumeNumber").textContent =
+        formatNumber(data.volume);
+
+    document.getElementById("cpcValue").textContent =
+        typeof data.cpc === "number"
+            ? formatCurrency(data.cpc)
+            : "לא זמין";
+
+    document.getElementById("competitionValue").textContent =
+        formatCompetition(data.competition);
+
+    let note = "נפח החיפוש הוא ממוצע חודשי המבוסס על נתוני Google Ads.";
+
+    if (data.cached === true) {
+        note += " התוצאה התקבלה ממטמון השירות.";
     }
 
-    const score = Math.round((matchedKeywords.length / totalKeywords) * 100);
-
-    document.getElementById("scoreNumber").textContent = score + "%";
-
-    document.getElementById("resultSummary").textContent =
-        matchedKeywords.length + " מתוך " + totalKeywords +
-        " מילות מפתח נמצאו בקורות החיים.";
-
-    const progressFill = document.getElementById("progressFill");
-    progressFill.style.width = score + "%";
-
-    const progressTrack = document.getElementById("progressTrack");
-    progressTrack.setAttribute("aria-valuenow", score);
-
-    renderKeywordList(
-        "matchedKeywords",
-        matchedKeywords,
-        "found",
-        "לא נמצאו מילות מפתח מתוך הרשימה."
-    );
-
-    renderKeywordList(
-        "missingKeywords",
-        missingKeywords,
-        "missing",
-        "כל מילות המפתח שנבדקו נמצאו בקורות החיים."
-    );
-
-    renderRecommendations(missingKeywords, score);
+    document.getElementById("dataNote").textContent = note;
 
     resultSection.style.display = "block";
 }
 
-async function calculateScore() {
-    clearStatus();
+form.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const keyword = keywordInput.value.trim();
+    const country = countryInput.value;
+
     resultSection.style.display = "none";
+    clearStatus();
 
-    const file = fileInput.files[0];
-    const jobDescription = jobDescriptionInput.value.trim();
-
-    if (!file) {
-        showStatus("אנא העלו קובץ PDF של קורות החיים.", "error");
+    if (!keyword) {
+        showStatus("יש להזין מילת מפתח לפני ביצוע הבדיקה.", "error");
         return;
     }
 
-    if (
-        file.type !== "application/pdf" &&
-        !file.name.toLowerCase().endsWith(".pdf")
-    ) {
-        showStatus("הקובץ שהועלה אינו קובץ PDF.", "error");
-        return;
-    }
+    searchButton.disabled = true;
+    searchButton.textContent = "מחפש נתונים...";
 
-    if (!jobDescription) {
-        showStatus("אנא הזינו את דרישות המשרה.", "error");
-        return;
-    }
-
-    analyzeButton.disabled = true;
-    analyzeButton.textContent = "מנתח את הקובץ...";
-
-    showStatus("קורא את קובץ קורות החיים ומנתח את מילות המפתח. התהליך עשוי להימשך מספר שניות.", "info");
+    showStatus("מתחבר לשירות ומחפש נתוני נפח חיפוש...", "info");
 
     try {
-        const resumeText = await readPdf(file);
+        const data = await getSearchVolume(keyword, country);
 
-        if (!resumeText.trim()) {
-            throw new Error(
-                "לא ניתן לחלץ טקסט מקובץ ה-PDF. ייתכן שמדובר במסמך סרוק כתמונה."
+        if (!data.found) {
+            showStatus(
+                "לא נמצאו נתוני נפח חיפוש עבור מילת המפתח במדינה שנבחרה.",
+                "error"
             );
+            return;
         }
-
-        const jobKeywords = extractKeywords(jobDescription);
-
-        if (jobKeywords.length === 0) {
-            throw new Error(
-                "לא נמצאו מילות מפתח שניתן לנתח בתיאור המשרה. נסו להזין תיאור מפורט יותר."
-            );
-        }
-
-        const resumeKeywords = new Set(extractKeywords(resumeText));
-
-        const matchedKeywords = [];
-        const missingKeywords = [];
-
-        jobKeywords.forEach(keyword => {
-            if (resumeKeywords.has(keyword)) {
-                matchedKeywords.push(keyword);
-            } else {
-                missingKeywords.push(keyword);
-            }
-        });
-
-        displayResults(matchedKeywords, missingKeywords);
 
         clearStatus();
+        displayResult(data);
 
         resultSection.scrollIntoView({
             behavior: "smooth",
-            block: "start"
+            block: "nearest"
         });
 
     } catch (error) {
-        console.error("Resume scanner error:", error);
+        console.error("Search volume API error:", error);
 
         showStatus(
-            error.message ||
-            "אירעה שגיאה בעת קריאת קובץ ה-PDF. נסו להעלות קובץ אחר.",
+            error.message || "אירעה שגיאה בעת קבלת הנתונים. נסו שוב.",
             "error"
         );
 
     } finally {
-        analyzeButton.disabled = false;
-        analyzeButton.textContent = "בדיקת התאמה";
+        searchButton.disabled = false;
+        searchButton.textContent = "בדיקת נפח חיפוש";
     }
-}
-
-form.addEventListener("submit", event => {
-    event.preventDefault();
-    calculateScore();
 });
 </script>
 
