@@ -655,12 +655,14 @@ async function readPdf(file) {
     const arrayBuffer = await file.arrayBuffer();
     const pdfData = new Uint8Array(arrayBuffer);
 
+    const loadingTask = pdfjsLib.getDocument({
+        data: pdfData
+    });
+
     let pdfDocument;
 
     try {
-        pdfDocument = await pdfjsLib.getDocument({
-            data: pdfData
-        }).promise;
+        pdfDocument = await loadingTask.promise;
 
         let extractedText = "";
 
@@ -682,7 +684,7 @@ async function readPdf(file) {
 
     } finally {
         if (pdfDocument) {
-            await pdfDocument.destroy();
+            await loadingTask.destroy();
         }
     }
 }
