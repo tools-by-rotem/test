@@ -5,39 +5,43 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>בדיקת נגישות לאתרי אינטרנט | Tools by Rotem</title>
-<meta name="description" content="בדיקת נגישות ראשונית לאתרי אינטרנט. איתור בעיות במבנה HTML, תמונות, טפסים, קישורים וניגודיות צבעים, עם הסברים והמלצות לתיקון.">
+<title>בדיקת נגישות לאתרי אינטרנט - בחינה מקיפה | Tools by Rotem</title>
+<meta name="description" content="בדיקת נגישות לאתרי אינטרנט שתאפשר לכם לבחון את התאמת האתר לבעלי מוגבלויות. הכלי מכיל הסברים על תיקון בעיות ומאפשר הורדת דוח מסכם כ-PDF.">
 <link rel="canonical" href="https://tools-by-rotem.github.io/webtools/accessibility-checker">
 <link rel="icon" type="image/x-icon" href="https://tools-by-rotem.github.io/webtools/site-favicon.ico">
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/sienna-accessibility@latest/dist/sienna-accessibility.umd.js" defer></script>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
     font-family: system-ui, -apple-system, sans-serif;
 }
 
-html {
+html, body {
     direction: rtl;
+    text-align: right;
 }
 
 body {
-    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
     padding: 0;
+    margin: 0;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: #f5f5f5;
-    color: #333;
-    text-align: center;
 }
 
 .main-header {
-    background: #2d3436;
+    background-color: #2d3436;
     color: white;
     padding: 1rem 0;
-    box-shadow: 0 2px 5px rgba(0,0,0,.1);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     position: sticky;
     top: 0;
     z-index: 1000;
@@ -45,7 +49,7 @@ body {
 
 .header-container {
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     padding: 0 2rem;
     display: flex;
     justify-content: center;
@@ -63,29 +67,24 @@ body {
 }
 
 .container {
-    max-width: 850px;
+    max-width: 800px;
     margin: auto;
-    padding: 25px;
     background: white;
-    border-radius: 12px;
-    box-shadow: 0 0 10px rgba(0,0,0,.08);
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
 }
 
 h1 {
     color: #2c3e50;
-    margin-bottom: 12px;
+    margin-bottom: 20px;
+    text-align: center;
 }
 
-.intro {
-    color: #596273;
-    line-height: 1.7;
-    margin-bottom: 22px;
-}
-
-#url {
-    width: 100%;
-    max-width: 650px;
-    padding: 13px;
+input {
+    width: 80%;
+    max-width: 100%;
+    padding: 12px;
     margin: 10px 0;
     border: 2px solid #ddd;
     border-radius: 8px;
@@ -94,345 +93,189 @@ h1 {
     text-align: left;
 }
 
-#url:focus {
+input:focus {
     outline: none;
-    border-color: #007bff;
-}
-
-.buttons-container {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin: 18px 0;
+    border-color: #007BFF;
 }
 
 button {
     padding: 12px 24px;
-    background: #007bff;
+    background: #007BFF;
     color: white;
     border: none;
     border-radius: 8px;
     cursor: pointer;
+    margin: 10px 5px;
     font-size: 16px;
-    transition: background .2s ease;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
 }
 
 button:hover {
     background: #0056b3;
-}
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-summary:focus-visible {
-    outline: 3px solid #ffbf47;
-    outline-offset: 3px;
-}
-
-button:disabled {
-    opacity: .6;
-    cursor: not-allowed;
-}
-
-#downloadBtn {
-    background: #218838;
-}
-
-#downloadBtn:hover {
-    background: #176b2b;
-}
-
-.notice {
-    padding: 13px;
-    margin: 18px 0;
-    background: #fff8e6;
-    border-right: 4px solid #e0a800;
-    border-radius: 6px;
-    color: #66521c;
-    text-align: right;
-    line-height: 1.6;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
 .loading {
     display: none;
-    margin: 25px auto;
-    border: 4px solid #eee;
-    border-top: 4px solid #007bff;
+    margin: 20px auto;
+    border: 4px solid #f3f3f3;
+    border-top: 4px solid #007BFF;
     border-radius: 50%;
-    width: 42px;
-    height: 42px;
+    width: 40px;
+    height: 40px;
     animation: spin 1s linear infinite;
-}
-
-#statusMessage {
-    margin: 15px 0;
-    line-height: 1.6;
-}
-
-.status-error {
-    color: #b42318;
-}
-
-.status-success {
-    color: #16703a;
-}
-
-#report {
-    margin-top: 25px;
-    text-align: right;
-}
-
-.summary-container {
-    background: #f8f9fa;
-    border: 1px solid #e4e8ee;
-    border-radius: 10px;
-    padding: 20px;
-    margin: 20px 0;
-    text-align: right;
-}
-
-.summary-container h2 {
-    margin: 0 0 15px;
-    color: #263247;
-    font-size: 21px;
-}
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-}
-
-.summary-box {
-    background: white;
-    border: 1px solid #e4e8ee;
-    border-radius: 8px;
-    padding: 15px 8px;
-    text-align: center;
-}
-
-.summary-number {
-    display: block;
-    font-size: 28px;
-    font-weight: bold;
-    margin-bottom: 4px;
-}
-
-.summary-label {
-    font-size: 13px;
-    color: #596273;
-}
-
-.summary-box.success .summary-number {
-    color: #218838;
-}
-
-.summary-box.error .summary-number {
-    color: #c0392b;
-}
-
-.summary-box.review .summary-number {
-    color: #a56a00;
-}
-
-.report-section {
-    margin: 25px 0;
-}
-
-.report-section h2 {
-    color: #263247;
-    font-size: 20px;
-    padding-bottom: 10px;
-    border-bottom: 1px solid #e5e8ed;
 }
 
 .report-item {
     display: flex;
     align-items: flex-start;
-    gap: 13px;
-    margin: 12px 0;
-    padding: 17px;
+    margin: 15px 0;
+    padding: 20px;
     border-radius: 8px;
     background: #f8f9fa;
-    border-right: 4px solid #adb5bd;
     text-align: right;
+    gap: 12px;
 }
 
 .report-item.success {
-    background: #effaf2;
-    border-right-color: #28a745;
+    background: #d4edda;
+    border-right: 4px solid #28a745;
 }
 
 .report-item.error {
-    background: #fff0f0;
-    border-right-color: #dc3545;
+    background: #f8d7da;
+    border-right: 4px solid #dc3545;
 }
 
-.report-item.review {
-    background: #fff9e9;
-    border-right-color: #e0a800;
+.report-item.warning {
+    background: #fff3cd;
+    border-right: 4px solid #ffc107;
 }
 
-.report-item.info {
-    background: #eef5ff;
-    border-right-color: #007bff;
+.icon {
+    font-size: 24px;
+    min-width: 30px;
+    text-align: center;
 }
 
-.report-icon {
-    font-size: 21px;
-    min-width: 27px;
+.content {
+    flex-grow: 1;
 }
 
-.report-content {
-    flex: 1;
-    min-width: 0;
-}
-
-.report-title {
-    font-weight: bold;
-    color: #263247;
-    margin-bottom: 6px;
-}
-
-.report-description {
-    line-height: 1.6;
-    color: #424b58;
-    font-size: 14px;
-}
-
-.report-fix {
+.fix-suggestion {
+    font-size: 0.9em;
+    color: #555;
     margin-top: 10px;
     padding: 10px;
-    background: rgba(255,255,255,.75);
-    border-radius: 5px;
-    font-size: 14px;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 4px;
     line-height: 1.6;
 }
 
-.report-meta {
-    margin-top: 8px;
-    color: #667085;
-    font-size: 12px;
-    direction: ltr;
-    text-align: right;
-    overflow-wrap: anywhere;
+.score-container {
+    text-align: center;
+    margin: 30px 0;
+    padding: 20px;
+    border-radius: 10px;
 }
 
-.report-tag {
-    display: inline-block;
-    padding: 3px 8px;
-    margin-bottom: 7px;
-    border-radius: 4px;
-    font-size: 12px;
+.score-circle {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.5em;
     font-weight: bold;
+    color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
 }
 
-.report-tag.success {
-    background: #d8f3df;
-    color: #176b2b;
+.score-caption {
+    margin-top: 15px;
+    color: #555;
 }
 
-.report-tag.error {
-    background: #fbdcdd;
-    color: #a61b1b;
+.buttons-container {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
 }
 
-.report-tag.review {
-    background: #fff0c2;
-    color: #805600;
+#downloadBtn {
+    background: #28a745;
 }
 
-.report-tag.info {
-    background: #dceaff;
-    color: #174a8b;
-}
-
-.report-disclaimer {
-    background: #f0f4f8;
-    padding: 17px;
-    border-radius: 8px;
-    margin-top: 25px;
-    line-height: 1.7;
-    text-align: right;
-    font-size: 14px;
+#downloadBtn:hover {
+    background: #218838;
 }
 
 .article-section {
-    max-width: 850px;
+    max-width: 800px;
     margin: 2rem auto;
     padding: 2rem;
-    background: white;
-    box-shadow: 0 0 15px rgba(0,0,0,.08);
-    text-align: right;
-    line-height: 1.8;
+    background-color: white;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
 }
 
 .article-section h2 {
     color: #2d3436;
-    margin-top: 1.7rem;
-    margin-bottom: .8rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
     font-size: 1.5rem;
-}
-
-.article-section h2:first-child {
-    margin-top: 0;
-}
-
-.article-section h3 {
-    color: #354258;
-    margin-top: 1.3rem;
+    text-align: right;
 }
 
 .article-section p {
     margin-bottom: 1rem;
-    line-height: 1.8;
-}
-
-.article-section ul {
-    padding-right: 22px;
-}
-
-.article-section li {
-    margin-bottom: 8px;
-}
-
-.article-section a {
-    color: #0066cc;
+    line-height: 1.7;
+    text-align: right;
 }
 
 .faq {
-    max-width: 750px;
-    margin: 30px auto 0;
-    padding: 15px 0;
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
     direction: rtl;
 }
 
 .faq h2 {
     text-align: right;
-    margin-bottom: 20px;
+    margin-bottom: 1.5rem;
+    font-size: 1.8rem;
 }
 
-.faq details {
+details {
     text-align: right;
-    border: 1px solid #ddd;
+    border: 1px solid #ccc;
     border-radius: 8px;
-    padding: 16px;
-    margin-bottom: 12px;
-    background: #f9f9f9;
+    padding: 1rem;
+    margin-bottom: 1rem;
+    background-color: #f9f9f9;
 }
 
-.faq summary {
+summary {
+    text-align: right;
     font-weight: bold;
     cursor: pointer;
 }
 
-.faq details p {
-    margin-top: 12px;
+details[open] summary {
+    margin-bottom: 0.5rem;
+}
+
+details p {
+    line-height: 1.6;
 }
 
 .main-footer {
-    background: #2d3436;
+    background-color: #2d3436;
     color: white;
     padding: 3rem 0 1.5rem;
     margin-top: 4rem;
@@ -440,7 +283,7 @@ button:disabled {
 
 .footer-container {
     max-width: 1200px;
-    margin: auto;
+    margin: 0 auto;
     padding: 0 2rem;
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -460,22 +303,23 @@ button:disabled {
     margin-bottom: 1rem;
     font-weight: bold;
     width: 100%;
+    text-align: center;
 }
 
 .footer-section ul {
     list-style: none;
-    padding: 0;
     width: 100%;
+    text-align: center;
 }
 
 .footer-section ul li {
-    margin-bottom: .5rem;
+    margin-bottom: 0.5rem;
 }
 
 .footer-section a {
     color: #ddd;
     text-decoration: none;
-    transition: color .3s ease;
+    transition: color 0.3s ease;
 }
 
 .footer-section a:hover {
@@ -492,6 +336,11 @@ button:disabled {
 .social-icons img {
     width: 24px;
     height: 24px;
+    transition: opacity 0.3s ease;
+}
+
+.social-icons a:hover img {
+    opacity: 0.8;
 }
 
 .footer-bottom {
@@ -501,13 +350,29 @@ button:disabled {
     border-top: 1px solid #444;
 }
 
-.print-container {
-    display: none;
+.footer-bottom p {
+    text-align: center;
 }
 
-@keyframes spin {
-    0% { transform: rotate(0deg); }
-    100% { transform: rotate(360deg); }
+.print-container {
+    direction: rtl;
+    text-align: right;
+    margin: 20px;
+    display: none;
+    padding: 20px;
+    background: white;
+}
+
+#report {
+    padding: 0;
+    margin-top: 20px;
+}
+
+.notice {
+    font-size: 0.9rem;
+    color: #555;
+    line-height: 1.6;
+    margin: 15px 0;
 }
 
 @media (max-width: 768px) {
@@ -520,97 +385,43 @@ button:disabled {
     }
 
     .container {
-        padding: 17px;
+        padding: 15px;
+        margin: 10px;
     }
 
-    .summary-grid {
-        grid-template-columns: 1fr;
+    input {
+        width: 100%;
     }
 
     .footer-container {
         grid-template-columns: 1fr;
+        text-align: center;
     }
 
-    .article-section {
-        padding: 22px;
-        margin: 20px 10px;
+    .footer-section {
+        align-items: center;
     }
 
     .buttons-container {
         flex-direction: column;
+        align-items: center;
     }
 
-    .buttons-container button {
-        width: 100%;
+    button {
+        width: 90%;
+        margin: 5px 0;
+    }
+
+    .article-section {
+        padding: 1.25rem;
     }
 }
 
-@media print {
-    body {
-        background: white;
-    }
-
-    .main-header,
-    .main-footer,
-    .main-content,
-    .article-section {
-        display: none !important;
-    }
-
-    .print-container {
-        display: block !important;
-    }
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
 }
 </style>
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "איך בודקים אם האתר שלי נגיש?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "מזינים את כתובת העמוד ולוחצים על בדיקת נגישות. הכלי מנתח את קוד ה-HTML שהתקבל ומציג ממצאים והמלצות. מדובר בבדיקה ראשונית ולא בבדיקת נגישות מלאה."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "האם הכלי בודק את כל הדפים באתר?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "לא. הכלי בודק כתובת אחת בכל פעם. כדי לבדוק עמודים נוספים יש להריץ בדיקה נפרדת לכל כתובת."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "האם הבדיקה מבוססת על WCAG?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "הבדיקות מבוססות על עקרונות נגישות מקובלים מתוך הנחיות WCAG, אך הן אינן מכסות את כל הקריטריונים ואינן מוכיחות עמידה בתקן."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "האם הכלי בודק ניגודיות צבעים?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "הכלי מנסה לחשב יחס ניגודיות כאשר ניתן לזהות צבעי טקסט ורקע מפורשים בקוד. הבדיקה מוגבלת ואינה מחליפה בדיקה בדפדפן."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "האם הבדיקה מחליפה בדיקה מקצועית?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "לא. בדיקות אוטומטיות אינן מסוגלות לזהות את כל בעיות הנגישות. יש לבצע גם בדיקות ידניות, ניווט מקלדת ובדיקות עם טכנולוגיות מסייעות."
-      }
-    }
-  ]
-}
-</script>
 </head>
 
 <body>
@@ -618,1617 +429,830 @@ button:disabled {
 <header class="main-header">
     <div class="header-container">
         <a href="https://tools-by-rotem.github.io/webtools/" class="logo">
-            <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון">
+            <img src="https://tools-by-rotem.github.io/webtools/site-logo.webp" alt="רותם קנון לוגו">
         </a>
     </div>
 </header>
 
 <main class="main-content">
 
-<div class="container">
+    <div class="container">
+        <h1>בדיקת נגישות לאתרי אינטרנט</h1>
 
-    <h1>בדיקת נגישות לאתרי אינטרנט</h1>
-
-    <p class="intro">
-        בדקו עמודי אינטרנט ואיתרו בעיות נגישות נפוצות במבנה ה-HTML,
-        בתמונות, בטפסים, בקישורים ובצבעים. בסיום הבדיקה תקבלו
-        דוח מסודר עם הסברים והמלצות לשיפור.
-    </p>
-
-    <label for="url"><strong>כתובת העמוד לבדיקה</strong></label>
-
-    <input
-        type="url"
-        id="url"
-        placeholder="https://example.com"
-        autocomplete="url"
-        dir="ltr"
-    >
-
-    <div class="buttons-container">
-        <button type="button" id="checkBtn" onclick="fetchAndCheckPage()">
-            בדיקת נגישות
-        </button>
-
-        <button
-            type="button"
-            id="downloadBtn"
-            onclick="generatePDF()"
-            style="display:none"
+        <input
+            type="text"
+            id="url"
+            placeholder="הזינו כתובת URL לבדיקה"
+            aria-label="כתובת האתר לבדיקה"
         >
-            הורדת דוח נגישות PDF
-        </button>
+
+        <div class="buttons-container">
+            <button type="button" onclick="fetchAndCheckPage()">בדיקת נגישות</button>
+            <button type="button" onclick="generatePDF()" id="downloadBtn" style="display:none;">
+                הורדת דו"ח נגישות
+            </button>
+        </div>
+
+        <p class="notice">
+            שימו לב: תוצאות בדיקת הנגישות אינן מחליפות הנגשת אתר לפי החוק.
+            זהו כלי בסיסי לבדיקה ראשונית בלבד, והוא אינו מבצע בדיקה מלאה של כל דרישות הנגישות.
+        </p>
+
+        <div class="loading" id="loading" aria-label="הבדיקה מתבצעת"></div>
+        <div id="scoreContainer"></div>
+        <div id="report" aria-live="polite"></div>
     </div>
 
-    <div class="notice">
-        <strong>חשוב לדעת:</strong>
-        זהו כלי לבדיקה ראשונית בלבד. הוא מנתח את קוד ה-HTML שהתקבל
-        ואינו מדמה גלישה באתר בדפדפן אמיתי. תוצאות הבדיקה אינן
-        מהוות אישור לנגישות האתר ואינן מחליפות בדיקה מקצועית או ידנית.
+    <div class="article-section">
+
+        <h2>למה כל כך חשוב להנגיש אתרי אינטרנט לבעלי מוגבלויות?</h2>
+        <p>
+            תארו לכם שאתם מנסים להזמין אוכל מהאתר של המסעדה האהובה עליכם,
+            אבל אתם לא מצליחים ללחוץ על כפתור ההזמנה. או שאתם רוצים לקרוא כתבה מעניינת,
+            אבל הטקסט קטן מדי ולא ניתן להגדיל אותו. זה בדיוק מה שקורה לאנשים עם מוגבלויות
+            כשהם נכנסים לאתרים שלא הונגשו כראוי.
+            האינטרנט הוא חלק בלתי נפרד מהחיים שלנו. אנחנו משתמשים בו לעבודה, לקניות,
+            לבידור ולתקשורת עם חברים ומשפחה. אבל עבור אנשים עם מוגבלויות,
+            חוויית הגלישה יכולה להיות מאתגרת מאוד אם האתר לא מותאם לצרכים שלהם.
+        </p>
+
+        <h2>לא רק חובה חוקית, אלא גם מוסרית</h2>
+        <p>
+            הרבה אנשים חושבים שהנגשת אתרים היא רק עניין של עמידה בתקנות ובחוקים,
+            אבל זה הרבה מעבר לזה. מדובר בזכות בסיסית. לכל אדם, בלי קשר ליכולת הפיזית
+            או הקוגניטיבית שלו, מגיעה גישה שווה למידע ולשירותים ברשת.
+            כשאתר מונגש, הוא לא רק עוזר לאנשים עם מוגבלות קבועה,
+            אלא גם משפר את חוויית השימוש עבור כולם.
+        </p>
+
+        <h2>איך חוויית הגלישה משתפרת בזכות הנגשה?</h2>
+        <p>
+            אנשים עיוורים נעזרים בתוכנות קוראות מסך כדי לקבל מידע מהאתר.
+            אנשים עם לקויות ראייה נעזרים בהגדלת טקסטים ובניגודיות צבעים גבוהה.
+            משתמשים עם קשיים מוטוריים זקוקים לאפשרות לגלוש בלי עכבר,
+            רק באמצעות מקלדת. מבנה ברור, היררכיית כותרות ותוכן מסודר
+            יכולים להקל על משתמשים רבים.
+        </p>
+
+        <h2>מה צריך לעשות כדי להנגיש אתר?</h2>
+        <p>
+            הנגשה טובה היא שילוב של מספר דברים:
+        </p>
+        <p>
+            טקסטים ברורים ונגישים: להשתמש בגופנים קריאים ובגודל טקסט מתאים.
+            <br>
+            תיאורי תמונות: להוסיף טקסט חלופי לתמונות משמעותיות.
+            <br>
+            ניווט נוח: לוודא שאפשר להשתמש באתר גם באמצעות מקלדת בלבד.
+            <br>
+            וידאו עם כתוביות: להוסיף כתוביות לסרטונים.
+            <br>
+            מבנה דף מסודר: להשתמש בכותרות, רשימות וקישורים שמתוארים בצורה ברורה.
+        </p>
+
+        <h2>הנגשה היא הזדמנות</h2>
+        <p>
+            מעבר לחשיבות המוסרית והחוקית, הנגשת אתרים יכולה לשפר את חוויית המשתמש
+            ולאפשר לאנשים רבים יותר להשתמש בשירותים ובמידע שהאתר מציע.
+            אתר נגיש הוא אתר שמתחשב במגוון רחב יותר של משתמשים.
+        </p>
+
+        <h2>אז בואו נראה מה למדנו</h2>
+        <p>
+            בין אם אתם מקימים אתר חדש ובין אם יש לכם אתר ותיק,
+            כדאי לוודא שהוא נוח ונגיש לכלל הגולשים.
+            כלי בדיקת הנגישות שלי יוכל לעזור לכם לזהות כמה בעיות בסיסיות בעמודי האתר.
+            אם תצטרכו קצת עזרה, תוכלו להשתמש גם
+            <a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar"
+               style="font-weight:bold;text-decoration:underline;color:blue;">
+                בתוסף הנגישות שלי
+            </a>.
+        </p>
+
+        <section class="faq">
+            <h2>שאלות נפוצות</h2>
+
+            <details>
+                <summary>איך בודקים אם האתר שלי נגיש?</summary>
+                <p>
+                    מדביקים את כתובת האתר בשדה הבדיקה ולוחצים על כפתור הבדיקה.
+                    המערכת סורקת את ה-HTML שהתקבל ומציגה ממצאים ראשוניים והצעות לשיפור.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם הכלי בודק את כל הדפים באתר?</summary>
+                <p>
+                    לא. הכלי בודק רק את העמוד שאליו הפניתם את הקישור.
+                    כדי לבדוק דפים נוספים, יש להריץ את הבדיקה על כל אחד מהם בנפרד.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם הבדיקה מבוססת על תקן נגישות מסוים?</summary>
+                <p>
+                    הבדיקות בכלי מתייחסות לחלק מהעקרונות המופיעים בהנחיות WCAG.
+                    הן אינן מהוות בדיקת תאימות מלאה ל-WCAG או אישור לעמידה בדרישות החוק.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם הכלי מזהה גם בעיות עיצוביות?</summary>
+                <p>
+                    הכלי בודק מאפיינים מסוימים שניתן לזהות מתוך קוד ה-HTML.
+                    הוא אינו מריץ את האתר בדפדפן ואינו יכול לבדוק באופן אמין את כל מאפייני העיצוב,
+                    הניגודיות או ההתנהגות של רכיבים אינטראקטיביים.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם אפשר להשתמש בכלי גם אם אני לא מתכנת?</summary>
+                <p>
+                    בהחלט. ההסברים מוצגים בשפה פשוטה ומציעים כיוונים ראשוניים לתיקון הבעיות.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם הכלי בודק גם את גרסת המובייל?</summary>
+                <p>
+                    הכלי בודק את קוד ה-HTML שהתקבל מהשרת. הוא אינו מדמה מכשירים
+                    ואינו בודק באופן מלא את ההתנהגות של האתר במסכים בגדלים שונים.
+                </p>
+            </details>
+
+            <details>
+                <summary>האם הבדיקה שומרת מידע על האתר שלי?</summary>
+                <p>
+                    הכלי אינו שומר עותק של הדף במערכת האתר. עם זאת, כתובת האתר
+                    ותוכן הבקשה מועברים לשירות Corsproxy.io לצורך טעינת העמוד,
+                    בהתאם למדיניות הפרטיות ולתנאי השימוש של השירות.
+                </p>
+            </details>
+        </section>
     </div>
-
-    <div id="statusMessage" role="status" aria-live="polite"></div>
-
-    <div class="loading" id="loading" aria-label="הבדיקה מתבצעת"></div>
-
-    <div id="report" aria-live="polite"></div>
-
-</div>
-
-<div class="article-section">
-
-    <h2>למה חשוב להנגיש אתרי אינטרנט?</h2>
-
-    <p>
-        האינטרנט הוא חלק בלתי נפרד מהחיים שלנו. אנחנו משתמשים בו
-        לעבודה, קניות, בידור, תקשורת וקבלת מידע. אבל לא כולם
-        יכולים להשתמש באתרי אינטרנט באותה קלות.
-    </p>
-
-    <p>
-        אנשים עם מוגבלויות ראייה, שמיעה, תנועה או קשיים קוגניטיביים
-        עלולים להיתקל במכשולים באתר שלא תוכנן מתוך מחשבה על נגישות.
-        כפתור שאי אפשר להגיע אליו באמצעות מקלדת, תמונה ללא תיאור
-        או טקסט שקשה לקרוא על הרקע שלו יכולים להפוך פעולה פשוטה
-        למשימה מורכבת.
-    </p>
-
-    <h2>נגישות היא לא רק חובה חוקית</h2>
-
-    <p>
-        הנגשת אתרים מאפשרת לאנשים רבים יותר להשתמש בשירותים
-        ובמידע שמופיעים ברשת. מעבר לחשיבות החברתית והחוקית,
-        אתר נגיש יכול להיות נוח יותר לכלל המשתמשים.
-    </p>
-
-    <p>
-        לדוגמה, מבנה כותרות ברור עוזר גם למי שסורק את העמוד במהירות,
-        טפסים עם תוויות ברורות מקלים על מילוי פרטים, וניגודיות טובה
-        משפרת את הקריאות בתנאי תאורה שונים.
-    </p>
-
-    <h2>איך אנשים עם מוגבלויות משתמשים באינטרנט?</h2>
-
-    <h3>אנשים עם לקויות ראייה</h3>
-
-    <p>
-        משתמשים עיוורים עשויים להיעזר בקוראי מסך שמקריאים את תוכן
-        האתר ומאפשרים ניווט בין כותרות, קישורים, טפסים ואזורים שונים.
-        אנשים עם ראייה חלשה עשויים להיעזר בהגדלת טקסט, בהגדלת מסך
-        ובניגודיות צבעים מתאימה.
-    </p>
-
-    <h3>אנשים עם מוגבלות מוטורית</h3>
-
-    <p>
-        חלק מהמשתמשים אינם יכולים להפעיל עכבר או מתקשים להשתמש בו.
-        לכן חשוב לאפשר ניווט באמצעות מקלדת, לוודא שאפשר להגיע
-        לכל הפעולות החשובות ולספק סימון ברור של האלמנט שנמצא במיקוד.
-    </p>
-
-    <h3>אנשים עם לקויות שמיעה</h3>
-
-    <p>
-        סרטונים ותכני שמע צריכים לספק חלופות מתאימות, כמו כתוביות
-        לסרטונים ותמלול של תוכן קולי, כדי שגם אנשים שאינם שומעים
-        את התוכן יוכלו להבין אותו.
-    </p>
-
-    <h3>אנשים עם קשיים קוגניטיביים</h3>
-
-    <p>
-        מבנה עקבי, הוראות ברורות, שפה פשוטה וטפסים שקל להבין
-        יכולים לסייע לאנשים עם קשיי ריכוז, זיכרון, קריאה או הבנה.
-    </p>
-
-    <h2>מה כדאי לבדוק כשמנגישים אתר?</h2>
-
-    <ul>
-        <li>
-            <strong>תיאורי תמונות:</strong>
-            תמונות שמעבירות מידע צריכות לכלול תיאור חלופי מתאים.
-            תמונות דקורטיביות יכולות להשתמש ב-alt ריק.
-        </li>
-        <li>
-            <strong>מבנה כותרות:</strong>
-            כותרות צריכות לתאר את התוכן וליצור מבנה הגיוני שקל להבין ולנווט בו.
-        </li>
-        <li>
-            <strong>ניגודיות צבעים:</strong>
-            יש לוודא שהטקסט ורכיבי הממשק ניתנים להבחנה מהרקע.
-        </li>
-        <li>
-            <strong>טפסים:</strong>
-            לכל שדה צריך להיות שם נגיש שמסביר מה המשתמש נדרש להזין.
-        </li>
-        <li>
-            <strong>ניווט מקלדת:</strong>
-            יש לוודא שניתן להשתמש בפעולות החשובות באתר גם ללא עכבר.
-        </li>
-        <li>
-            <strong>קישורים וכפתורים:</strong>
-            לכל רכיב אינטראקטיבי צריך להיות שם ברור שמסביר את מטרתו.
-        </li>
-        <li>
-            <strong>וידאו ושמע:</strong>
-            יש לספק חלופות מתאימות לתוכן שאינו טקסטואלי.
-        </li>
-    </ul>
-
-    <h2>מהן הנחיות WCAG?</h2>
-
-    <p>
-        WCAG הן הנחיות בינלאומיות לנגישות תכני אינטרנט, שפותחו
-        על ידי ארגון W3C. ההנחיות מתייחסות לארבעה עקרונות מרכזיים:
-        תוכן צריך להיות ניתן לתפיסה, ניתן להפעלה, מובן וחסין מבחינה טכנולוגית.
-    </p>
-
-    <p>
-        ההנחיות כוללות קריטריונים ברמות התאמה שונות, אך לא כל
-        היבט של נגישות ניתן לבדיקה אוטומטית. לדוגמה, תוכנה יכולה
-        לזהות שתמונה חסרה מאפיין alt, אך לא תמיד יכולה לקבוע
-        אם התיאור שנכתב באמת מתאים לתמונה.
-    </p>
-
-    <h2>מה בדיקת הנגישות האוטומטית יכולה לזהות?</h2>
-
-    <p>
-        בדיקה אוטומטית יכולה לסייע באיתור בעיות מבניות נפוצות,
-        כמו שדות טופס ללא שם נגיש, מזהים כפולים, תמונות ללא
-        מאפיין alt, קישורים ריקים ומבנה HTML בעייתי.
-    </p>
-
-    <p>
-        עם זאת, היא אינה יכולה להבין באופן מלא את ההקשר של התוכן,
-        לבדוק אם אפשר לבצע כל פעולה באמצעות מקלדת או לוודא
-        שקורא מסך מקריא את העמוד בצורה הגיונית.
-    </p>
-
-    <h2>למה חשוב לבצע גם בדיקה ידנית?</h2>
-
-    <p>
-        בדיקה ידנית מאפשרת לבחון את האתר כפי שאנשים משתמשים בו
-        בפועל. כדאי לעבור על העמוד באמצעות מקלדת בלבד, לבדוק
-        את סדר המיקוד, לוודא שכל הכפתורים והטפסים פועלים,
-        ולבחון את התוכן באמצעות קורא מסך.
-    </p>
-
-    <p>
-        בנוסף, חשוב לבדוק אם תיאורי התמונות מתאימים לתוכן,
-        אם ההוראות ברורות ואם אפשר להבין את מטרת הקישורים
-        והרכיבים האינטראקטיביים.
-    </p>
-
-    <h2>איך להשתמש בבודק הנגישות?</h2>
-
-    <p>
-        הזינו את כתובת העמוד שתרצו לבדוק ולחצו על כפתור הבדיקה.
-        הכלי ינסה לקבל את קוד ה-HTML של העמוד, לנתח אותו ולהציג
-        ממצאים לפי סוגי הבדיקות.
-    </p>
-
-    <p>
-        כל ממצא כולל הסבר והמלצה להמשך טיפול. לאחר הבדיקה
-        תוכלו להוריד דוח PDF ולשמור אותו לצורך מעקב אחר התיקונים.
-    </p>
-
-    <p>
-        אם אתם מחפשים דרך להוסיף אפשרויות נגישות לממשק האתר,
-        תוכלו להיעזר גם ב
-        <a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">
-            סרגל הנגישות
-        </a>
-        שפיתחתי.
-    </p>
-
-    <section class="faq">
-
-        <h2>שאלות נפוצות</h2>
-
-        <details>
-            <summary>איך בודקים אם האתר שלי נגיש?</summary>
-            <p>
-                מזינים את כתובת העמוד ולוחצים על בדיקת נגישות.
-                הכלי מנתח את קוד ה-HTML שהתקבל ומציג ממצאים
-                והמלצות לתיקון. זו בדיקה ראשונית בלבד.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הכלי בודק את כל הדפים באתר?</summary>
-            <p>
-                לא. הכלי בודק כתובת אחת בכל פעם. כדי לבדוק עמודים
-                נוספים יש להריץ בדיקה נפרדת לכל כתובת.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הבדיקה מבוססת על WCAG?</summary>
-            <p>
-                הבדיקות מבוססות על עקרונות נגישות מקובלים מתוך
-                הנחיות WCAG, אך הן אינן מכסות את כל הקריטריונים
-                ואינן מוכיחות עמידה בתקן מסוים.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הכלי בודק ניגודיות צבעים?</summary>
-            <p>
-                הכלי מנסה לחשב יחס ניגודיות כאשר ניתן לזהות צבעי
-                טקסט ורקע מפורשים בקוד. הבדיקה מוגבלת ואינה
-                מחליפה בדיקה בדפדפן אמיתי.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הכלי בודק גם את גרסת המובייל?</summary>
-            <p>
-                הכלי אינו מרנדר את האתר במכשיר או ברוחב מסך מסוים.
-                הוא מנתח את קוד ה-HTML שהתקבל, ולכן אינו בודק
-                באופן מלא את התאמת העיצוב למובייל.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הבדיקה מחליפה בדיקה מקצועית?</summary>
-            <p>
-                לא. בדיקות אוטומטיות אינן מסוגלות לזהות את כל
-                בעיות הנגישות. מומלץ לבצע גם בדיקות ידניות,
-                בדיקות ניווט מקלדת ובדיקות עם טכנולוגיות מסייעות.
-            </p>
-        </details>
-
-        <details>
-            <summary>למה מופיעות בדיקות שדורשות בדיקה ידנית?</summary>
-            <p>
-                יש היבטים של נגישות שלא ניתן להכריע בהם באמצעות
-                קוד בלבד. לדוגמה, הכלי יכול לזהות שקיים תיאור
-                לתמונה, אבל אינו יכול תמיד לדעת אם התיאור
-                באמת מסביר את התמונה בצורה נכונה.
-            </p>
-        </details>
-
-        <details>
-            <summary>האם הכלי שומר את תוצאות הבדיקה?</summary>
-            <p>
-                הדוח נוצר בדפדפן שלך ואינו נשמר באתר באמצעות
-                מנגנון אחסון של הכלי. כתובת העמוד נשלחת לשירות
-                AllOrigins כדי לקבל את תוכן העמוד לבדיקה.
-                יש לעיין במדיניות הפרטיות של השירות לפני השימוש.
-            </p>
-        </details>
-
-    </section>
-
-</div>
-
 </main>
 
 <footer class="main-footer">
+    <div class="footer-container">
 
-<div class="footer-container">
+        <div class="footer-section">
+            <p>רשתות חברתיות</p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/rotem-kanon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
+                </a>
+                <a href="https://github.com/tools-by-rotem">
+                    <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
+                </a>
+                <a href="https://www.tiktok.com/@rotemkanon">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok">
+                </a>
+            </div>
+        </div>
 
-    <div class="footer-section">
-        <p>רשתות חברתיות</p>
-        <div class="social-icons">
-            <a href="https://www.linkedin.com/in/rotem-kanon">
-                <img src="https://cdn-icons-png.flaticon.com/512/145/145807.png" alt="LinkedIn">
-            </a>
-            <a href="https://github.com/tools-by-rotem">
-                <img src="https://images.icon-icons.com/3685/PNG/512/github_logo_icon_229278.png" alt="GitHub">
-            </a>
-            <a href="https://www.tiktok.com/@rotemkanon">
-                <img src="https://cdn-icons-png.flaticon.com/512/4782/4782345.png" alt="TikTok">
-            </a>
+        <div class="footer-section">
+            <p>ניווט באתר</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>כמויות חיפושים</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>תצוגה מקדימה</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>אופטימיזציה</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>יצירה ועיצוב</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>נגישות</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
+            </ul>
+        </div>
+
+        <div class="footer-section">
+            <p>שונות</p>
+            <ul>
+                <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג’לים</a></li>
+                <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
+            </ul>
         </div>
     </div>
 
-    <div class="footer-section">
-        <p>ניווט באתר</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/">ספריית הכלים</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-statement">הצהרת נגישות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/privacy-policy">מדיניות פרטיות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/sitemap">מפת אתר</a></li>
-        </ul>
+    <div class="footer-bottom">
+        <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
     </div>
-
-    <div class="footer-section">
-        <p>כמויות חיפושים</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/google-search-volume">כמות חיפושים בגוגל</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/spotify-search-volume">כמות חיפושים בספוטיפיי</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/soundcloud-search-volume">כמות חיפושים בסאונדקלאוד</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/competitors-traffic">חישוב תנועה לאתרי מתחרים</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-section">
-        <p>תצוגה מקדימה</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/open-graph-checker">בדיקת Open Graph</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/google-serp-preview">תצוגה מקדימה לנראות בגוגל</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/social-link-preview">תצוגה מקדימה לרשתות חברתיות</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-section">
-        <p>אופטימיזציה</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/page-speed-test">בדיקת מהירות טעינה</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/mobile-simulator">בדיקת תאימות למכשירים ניידים</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/image-minify-converter">המרת פורמט וכיווץ משקל תמונה</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-section">
-        <p>יצירה ועיצוב</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/background-remover">הסרת רקע מתמונה</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/draw">ציור אינטראקטיבי</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/image-color-identifier">זיהוי צבעי תמונה</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/infographics">יצירת אינפוגרפיקות</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-section">
-        <p>נגישות</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-toolbar">סרגל נגישות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/accessibility-checker">בדיקת נגישות לאתר אינטרנט</a></li>
-        </ul>
-    </div>
-
-    <div class="footer-section">
-        <p>שונות</p>
-        <ul>
-            <li><a href="https://tools-by-rotem.github.io/webtools/navigation-links-generator">מחולל קישורי ניווט</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/reverse-typing-fix">תיקון הקלדה הפוכה</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/strong-password-generator">מחולל סיסמאות חזקות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/time-to-go-home">הגיע הזמן ללכת הביתה</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/resume-scanner">התאמת קורות חיים לסורקים אוטומטיים</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/time-zone-converter">המרת זמן בינלאומי</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/fahrenheit-to-celsius">המרת פרנהייט לצלזיוס</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/screen-size-checker">בדיקת גודל מסך</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/public-transport-luggage">העלאת מטען לתחבורה הציבורית</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/ai-image-generator">מחולל תמונות AI</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/reasons-revealer">חושף הסיבות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/phobia">מנוע חיפוש לפוביות</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/angels-law">חוק האנג'לים</a></li>
-            <li><a href="https://tools-by-rotem.github.io/webtools/free-entry-events">מציאת הופעות בכניסה חופשית</a></li>
-        </ul>
-    </div>
-
-</div>
-
-<div class="footer-bottom">
-    <p>© <span id="year"></span> כל הזכויות שמורות לרותם קנון</p>
-</div>
-
 </footer>
+
+<div id="printContainer" class="print-container">
+    <div id="printScore"></div>
+    <div id="printReport"></div>
+</div>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-let lastReportData = null;
+/*
+ * Corsproxy.io
+ * שים לב: המפתח גלוי בקוד המקור של האתר.
+ * מומלץ להגביל אותו בדאשבורד של השירות, ככל שהאפשרות זמינה.
+ */
+const CORSPROXY_API_KEY = "4b9024c9";
 
-const statusLabels = {
-    success: "תקין",
-    error: "נמצא ממצא",
-    review: "דורש בדיקה ידנית",
-    info: "מידע"
-};
+/*
+ * בדיקות נגישות בסיסיות.
+ * הבדיקות מבוססות על HTML שהתקבל מהשרת.
+ * הן אינן מריצות JavaScript של האתר ואינן מחליפות בדיקה בדפדפן.
+ */
+const accessibilityChecks = {
 
-const accessibilityChecks = [
-
-    {
-        id: "pageTitle",
-        name: "כותרת העמוד",
-        category: "מבנה העמוד",
-        run(doc) {
-            const title = doc.querySelector("title");
-            if (!title || !title.textContent.trim()) {
-                return result("error",
-                    "לא נמצאה כותרת עמוד או שהכותרת ריקה.",
-                    "הוסיפו תגית title עם כותרת קצרה שמתארת את תוכן העמוד.");
-            }
-            return result("success",
-                "נמצאה כותרת עמוד.",
-                "כדאי לוודא שהכותרת מתארת באופן ברור את מטרת העמוד.");
-        }
-    },
-
-    {
-        id: "h1",
-        name: "כותרת ראשית",
-        category: "מבנה העמוד",
-        run(doc) {
+    headings: {
+        check: (doc) => {
             const headings = [...doc.querySelectorAll("h1")];
-
-            if (headings.length === 0) {
-                return result("error",
-                    "לא נמצאה כותרת H1.",
-                    "מומלץ להוסיף כותרת ראשית שמתארת את הנושא המרכזי של העמוד.");
-            }
-
-            if (headings.length > 1) {
-                return result("review",
-                    `נמצאו ${headings.length} כותרות H1.`,
-                    "יותר מכותרת H1 אחת אינה בהכרח שגיאת נגישות. בדקו שהמבנה ברור ושכל כותרת מתאימה לתוכן שלה.");
-            }
-
-            return result("success",
-                "נמצאה כותרת H1 אחת.",
-                "מומלץ לוודא שהיא מתארת את הנושא המרכזי של העמוד.");
-        }
+            return headings.length === 1;
+        },
+        message: "כותרת ראשית (H1)",
+        success: "נמצאה כותרת H1 אחת בדף.",
+        fix: "מומלץ להגדיר כותרת H1 מרכזית אחת שמתארת את נושא העמוד."
     },
 
-    {
-        id: "headingHierarchy",
-        name: "מבנה היררכי של כותרות",
-        category: "מבנה העמוד",
-        run(doc) {
-            const headings = [...doc.querySelectorAll("h1,h2,h3,h4,h5,h6")];
+    headingHierarchy: {
+        check: (doc) => {
+            const headings = [...doc.querySelectorAll("h1, h2, h3, h4, h5, h6")];
 
-            if (!headings.length) {
-                return result("error",
-                    "לא נמצאו כותרות בעמוד.",
-                    "השתמשו בכותרות HTML כדי ליצור מבנה ברור לתוכן.");
-            }
+            if (!headings.length) return false;
 
-            const empty = headings.filter(h => !h.textContent.trim());
+            let previousLevel = 0;
 
-            if (empty.length) {
-                return result("error",
-                    `נמצאו ${empty.length} כותרות ריקות.`,
-                    "הסירו כותרות ריקות או הוסיפו להן טקסט משמעותי.");
-            }
+            for (const heading of headings) {
+                const currentLevel = Number(heading.tagName.substring(1));
 
-            const skips = [];
-            let previous = null;
-
-            headings.forEach(h => {
-                const level = Number(h.tagName.substring(1));
-
-                if (previous !== null && level > previous + 1) {
-                    skips.push(`${h.tagName} אחרי H${previous}`);
+                if (previousLevel && currentLevel > previousLevel + 1) {
+                    return false;
                 }
 
-                previous = level;
-            });
-
-            if (skips.length) {
-                return result("review",
-                    "נמצאו מעברים בין רמות כותרת.",
-                    "דילוג על רמת כותרת אינו בהכרח הפרה. בדקו שהמבנה הגיוני ושהקשר בין הכותרות ברור.",
-                    skips.join(", "));
+                previousLevel = currentLevel;
             }
 
-            return result("success",
-                "מבנה הכותרות נראה תקין.",
-                "לא נמצאו כותרות ריקות או דילוגים ברורים ברצף הכותרות.");
-        }
+            return true;
+        },
+        message: "היררכיית כותרות",
+        success: "לא נמצאו דילוגים ברמות הכותרות.",
+        fix: "סדרו את הכותרות בהיררכיה הגיונית. לדוגמה, מעבר מ-H2 ל-H3 ולא ישירות ל-H4."
     },
 
-    {
-        id: "images",
-        name: "תיאורי ALT לתמונות",
-        category: "תמונות ומדיה",
-        run(doc) {
+    imgAlt: {
+        check: (doc) => {
             const images = [...doc.querySelectorAll("img")];
 
-            if (!images.length) {
-                return result("info",
-                    "לא נמצאו תמונות.",
-                    "אין תמונות מסוג img לבדיקה בעמוד.");
-            }
-
-            const missing = images.filter(img => !img.hasAttribute("alt"));
-            const empty = images.filter(img => img.hasAttribute("alt") && img.getAttribute("alt").trim() === "");
-
-            if (missing.length) {
-                return result("error",
-                    `נמצאו ${missing.length} תמונות ללא מאפיין ALT.`,
-                    "תמונה שמעבירה מידע צריכה לקבל תיאור חלופי. תמונה דקורטיבית יכולה להשתמש ב-alt ריק.",
-                    `סה"כ תמונות: ${images.length}. תמונות עם ALT ריק: ${empty.length}.`);
-            }
-
-            if (empty.length) {
-                return result("review",
-                    `נמצאו ${empty.length} תמונות עם ALT ריק.`,
-                    "ALT ריק הוא תקין עבור תמונות דקורטיביות. בדקו שהתמונות האלה אכן אינן מעבירות מידע חשוב.",
-                    `סה"כ תמונות: ${images.length}.`);
-            }
-
-            return result("success",
-                "לכל התמונות נמצא מאפיין ALT.",
-                "הבדיקה אינה יכולה לקבוע אם התיאורים מתאימים לתוכן התמונות.");
-        }
+            return images.every(img => img.hasAttribute("alt"));
+        },
+        message: "טקסט חלופי לתמונות",
+        success: "לכל התמונות נמצא מאפיין alt.",
+        fix: "הוסיפו מאפיין alt לתמונות. לתמונות דקורטיביות יש להשתמש ב-alt ריק."
     },
 
-    {
-        id: "links",
-        name: "שמות נגישים לקישורים",
-        category: "קישורים ורכיבים",
-        run(doc) {
-            const links = [...doc.querySelectorAll("a[href]")];
+    linksTitle: {
+        check: (doc) => {
+            const links = [...doc.querySelectorAll("a")];
 
-            const unnamed = links.filter(link => {
-                const text = link.textContent.trim();
-                const aria = link.getAttribute("aria-label")?.trim();
-                const labelled = link.getAttribute("aria-labelledby");
-                const title = link.getAttribute("title")?.trim();
+            return links.every(link => {
+                const text = (link.innerText || link.textContent || "").trim();
+                const ariaLabel = link.getAttribute("aria-label");
+                const labelledBy = link.getAttribute("aria-labelledby");
                 const imageAlt = [...link.querySelectorAll("img")]
-                    .some(img => img.alt.trim());
+                    .map(img => img.getAttribute("alt") || "")
+                    .join("")
+                    .trim();
 
-                return !text && !aria && !labelled && !title && !imageAlt;
+                const accessibleName = text || ariaLabel || labelledBy || imageAlt;
+
+                if (!accessibleName) return false;
+
+                const genericTexts = [
+                    "לחץ כאן",
+                    "לחצו כאן",
+                    "קרא עוד",
+                    "לחצו לפרטים",
+                    "click here",
+                    "read more"
+                ];
+
+                return !genericTexts.includes(accessibleName.toLowerCase());
             });
-
-            const generic = links.filter(link => {
-                const text = link.textContent.trim().toLowerCase();
-                return ["לחץ כאן", "לחצו כאן", "click here", "כאן"].includes(text);
-            });
-
-            if (unnamed.length) {
-                return result("error",
-                    `נמצאו ${unnamed.length} קישורים ללא שם נגיש ברור.`,
-                    "הוסיפו טקסט ברור, aria-label או תיאור חלופי לתמונה שבתוך הקישור.");
-            }
-
-            if (generic.length) {
-                return result("review",
-                    `נמצאו ${generic.length} קישורים עם טקסט כללי.`,
-                    "ביטויים כמו 'לחצו כאן' אינם בהכרח בעיה, אבל כדאי לוודא שמטרת הקישור ברורה גם מחוץ להקשר.");
-            }
-
-            return result("success",
-                "לא נמצאו קישורים ריקים.",
-                "בדקו ידנית שהטקסטים מתארים היטב את מטרת הקישורים.");
-        }
+        },
+        message: "שמות ברורים לקישורים",
+        success: "לא נמצאו קישורים ריקים או ביטויים כלליים נפוצים.",
+        fix: "תנו לכל קישור שם ברור שמתאר את היעד או הפעולה שלו. הבדיקה אינה יכולה לקבוע אם כל שם קישור מובן בהקשרו."
     },
 
-    {
-        id: "buttons",
-        name: "שמות נגישים לכפתורים",
-        category: "קישורים ורכיבים",
-        run(doc) {
-            const buttons = [...doc.querySelectorAll("button, input[type='button'], input[type='submit'], input[type='reset']")];
+    labels: {
+        check: (doc) => {
+            const fields = [...doc.querySelectorAll("input, textarea, select")];
 
-            const unnamed = buttons.filter(button => {
-                const text = button.textContent.trim();
-                const value = button.getAttribute("value")?.trim();
-                const aria = button.getAttribute("aria-label")?.trim();
-                const labelled = button.getAttribute("aria-labelledby");
-                const title = button.getAttribute("title")?.trim();
+            return fields.every(field => {
+                const type = (field.getAttribute("type") || "").toLowerCase();
 
-                return !text && !value && !aria && !labelled && !title;
-            });
+                const excludedTypes = [
+                    "hidden",
+                    "submit",
+                    "button",
+                    "reset",
+                    "image"
+                ];
 
-            if (unnamed.length) {
-                return result("error",
-                    `נמצאו ${unnamed.length} כפתורים ללא שם נגיש.`,
-                    "הוסיפו טקסט ברור או שם נגיש באמצעות aria-label או aria-labelledby.");
-            }
+                if (excludedTypes.includes(type)) return true;
 
-            return result("success",
-                "לכפתורים שנמצאו יש שם או טקסט.",
-                "הבדיקה אינה יכולה לקבוע אם השם מתאר היטב את הפעולה.");
-        }
-    },
-
-    {
-        id: "forms",
-        name: "תוויות ושמות נגישים לשדות טופס",
-        category: "טפסים",
-        run(doc) {
-            const fields = [...doc.querySelectorAll("input:not([type='hidden']), textarea, select")];
-
-            const missing = fields.filter(field => {
                 const hasLabel = field.labels && field.labels.length > 0;
-                const hasAria = field.getAttribute("aria-label")?.trim();
-                const hasLabelledBy = field.getAttribute("aria-labelledby")?.trim();
+                const hasAriaLabel = !!field.getAttribute("aria-label");
+                const hasAriaLabelledBy = !!field.getAttribute("aria-labelledby");
+                const hasTitle = !!field.getAttribute("title");
 
-                return !hasLabel && !hasAria && !hasLabelledBy;
+                return hasLabel || hasAriaLabel || hasAriaLabelledBy || hasTitle;
             });
-
-            if (missing.length) {
-                return result("error",
-                    `נמצאו ${missing.length} שדות ללא שם נגיש מזוהה.`,
-                    "הוסיפו label מקושר, aria-label או aria-labelledby לכל שדה.");
-            }
-
-            return result("success",
-                "לשדות הטופס שנמצאו יש מנגנון לזיהוי השם.",
-                "כדאי לבדוק ידנית שהתוויות ברורות ומתארות את המידע הנדרש.");
-        }
+        },
+        message: "תוויות לשדות טופס",
+        success: "לשדות הטופס נמצאו תוויות או שמות נגישים.",
+        fix: "הוסיפו label המקושר לשדה או שם נגיש באמצעות aria-label או aria-labelledby."
     },
 
-    {
-        id: "duplicateIds",
-        name: "מזהים כפולים",
-        category: "מבנה העמוד",
-        run(doc) {
-            const ids = [...doc.querySelectorAll("[id]")].map(el => el.id);
-            const duplicates = [...new Set(ids.filter((id, i) => ids.indexOf(id) !== i))];
+    landmarks: {
+        check: (doc) => {
+            const hasMain = !!doc.querySelector("main, [role='main']");
+            const hasNavigation = !!doc.querySelector("nav, [role='navigation']");
 
-            if (duplicates.length) {
-                return result("error",
-                    `נמצאו ${duplicates.length} מזהים כפולים.`,
-                    "לכל id בעמוד צריך להיות ערך ייחודי. מזהים כפולים עלולים לפגוע בקשרים בין תוויות, כותרות ורכיבים.",
-                    duplicates.join(", "));
-            }
-
-            return result("success",
-                "לא נמצאו מזהים כפולים.",
-                "כל ערכי ה-id שנבדקו ייחודיים.");
-        }
+            return hasMain && hasNavigation;
+        },
+        message: "אזורים סמנטיים בדף",
+        success: "נמצאו אזור תוכן ראשי ואזור ניווט.",
+        fix: "השתמשו באזורים סמנטיים מתאימים, כגון main ו-nav, בהתאם למבנה העמוד."
     },
 
-    {
-        id: "landmarks",
-        name: "אזורים סמנטיים בעמוד",
-        category: "מבנה העמוד",
-        run(doc) {
-            const main = doc.querySelectorAll("main, [role='main']");
-
-            if (!main.length) {
-                return result("error",
-                    "לא נמצא אזור תוכן ראשי.",
-                    "מומלץ לסמן את התוכן המרכזי באמצעות main או role='main'.");
-            }
-
-            if (main.length > 1) {
-                return result("review",
-                    "נמצאו מספר אזורים ראשיים.",
-                    "בדקו אם המבנה מכוון. בדרך כלל מומלץ שיהיה אזור main ראשי אחד.");
-            }
-
-            return result("success",
-                "נמצא אזור תוכן ראשי.",
-                "מומלץ להוסיף גם אזורים סמנטיים מתאימים כמו nav ו-footer.");
-        }
-    },
-
-    {
-        id: "language",
-        name: "הגדרת שפת העמוד",
-        category: "מבנה העמוד",
-        run(doc) {
+    language: {
+        check: (doc) => {
             const lang = doc.documentElement.getAttribute("lang");
-
-            if (!lang || !lang.trim()) {
-                return result("error",
-                    "לא הוגדרה שפה במסמך.",
-                    "הוסיפו מאפיין lang לתגית html, לדוגמה lang='he' לעמוד בעברית.");
-            }
-
-            return result("success",
-                `נמצאה הגדרת שפה: ${lang}.`,
-                "בדקו שהשפה שהוגדרה אכן תואמת לשפה המרכזית של העמוד.");
-        }
+            return !!lang && lang.trim().length > 0;
+        },
+        message: "הגדרת שפת העמוד",
+        success: "נמצאה הגדרת שפה בתגית HTML.",
+        fix: "הוסיפו לתגית html מאפיין lang עם קוד השפה המתאים, לדוגמה lang='he'."
     },
 
-    {
-        id: "tabindex",
-        name: "שימוש בערכי tabindex",
-        category: "ניווט מקלדת",
-        run(doc) {
+    tabIndex: {
+        check: (doc) => {
             const elements = [...doc.querySelectorAll("[tabindex]")];
 
-            const positive = elements.filter(el => {
+            return !elements.some(el => {
                 const value = Number(el.getAttribute("tabindex"));
-                return Number.isFinite(value) && value > 0;
+                return value > 0;
             });
-
-            if (positive.length) {
-                return result("error",
-                    `נמצאו ${positive.length} אלמנטים עם tabindex חיובי.`,
-                    "ערכים חיוביים עלולים ליצור סדר מיקוד שאינו תואם לסדר הטבעי של העמוד. ברוב המקרים השתמשו ב-tabindex='0' או במבנה HTML תקין.",
-                    "tabindex='-1' הוא ערך תקין במצבים רבים ואינו נחשב לבעיה בפני עצמו.");
-            }
-
-            return result("success",
-                "לא נמצאו ערכי tabindex חיוביים.",
-                "tabindex='-1' אינו נחשב לבעיה בפני עצמו. עדיין מומלץ לבדוק את סדר הניווט בפועל באמצעות מקלדת.");
-        }
+        },
+        message: "שימוש בערכי tabindex",
+        success: "לא נמצאו ערכי tabindex חיוביים.",
+        fix: "הימנעו מערכי tabindex חיוביים. ערך tabindex='-1' יכול להיות תקין ונחוץ לניהול מיקוד."
     },
 
-    {
-        id: "aria",
-        name: "הפניות ARIA",
-        category: "מבנה העמוד",
-        run(doc) {
-            const references = [...doc.querySelectorAll("[aria-labelledby], [aria-describedby]")];
-            const missing = [];
+    ariaLabels: {
+        check: (doc) => {
+            const elements = [...doc.querySelectorAll("[aria-label], [aria-labelledby]")];
 
-            references.forEach(el => {
-                ["aria-labelledby", "aria-describedby"].forEach(attr => {
-                    const value = el.getAttribute(attr);
-                    if (!value) return;
+            return !elements.some(el => {
+                const label = el.getAttribute("aria-label");
+                const labelledBy = el.getAttribute("aria-labelledby");
 
-                    value.trim().split(/\s+/).forEach(id => {
-                        if (!doc.getElementById(id)) {
-                            missing.push(id);
-                        }
-                    });
-                });
+                return (label !== null && !label.trim()) ||
+                       (labelledBy !== null && !labelledBy.trim());
             });
-
-            if (missing.length) {
-                return result("error",
-                    `נמצאו ${missing.length} הפניות ARIA למזהים שאינם קיימים.`,
-                    "וודאו שכל מזהה שמופיע ב-aria-labelledby או aria-describedby קיים בעמוד.",
-                    [...new Set(missing)].join(", "));
-            }
-
-            return result("success",
-                "לא נמצאו הפניות ARIA שבורות.",
-                "הבדיקה אינה בוחנת אם השימוש ב-ARIA נכון או אם הוא נחוץ.");
-        }
+        },
+        message: "שימוש בסיסי במאפייני ARIA",
+        success: "לא נמצאו מאפייני aria-label או aria-labelledby ריקים.",
+        fix: "ודאו שמאפייני ARIA מכילים ערכים תקינים ומתארים את הרכיב. עצם קיומם אינו מעיד בהכרח על נגישות."
     },
 
-    {
-        id: "iframe",
-        name: "כותרות למסגרות iframe",
-        category: "תמונות ומדיה",
-        run(doc) {
-            const frames = [...doc.querySelectorAll("iframe")];
+    skipLink: {
+        check: (doc) => {
+            const links = [...doc.querySelectorAll("a[href^='#']")];
 
-            if (!frames.length) {
-                return result("info",
-                    "לא נמצאו מסגרות iframe.",
-                    "אין מסגרות iframe לבדיקה.");
-            }
-
-            const missing = frames.filter(frame => !frame.getAttribute("title")?.trim());
-
-            if (missing.length) {
-                return result("error",
-                    `נמצאו ${missing.length} מסגרות iframe ללא כותרת.`,
-                    "הוסיפו לכל iframe מאפיין title שמתאר את התוכן או המטרה שלו.");
-            }
-
-            return result("success",
-                "לכל מסגרות iframe נמצאה כותרת.",
-                "בדקו שהכותרות מתארות את התוכן בצורה ברורה.");
-        }
-    },
-
-    {
-        id: "tables",
-        name: "מבנה טבלאות",
-        category: "מבנה העמוד",
-        run(doc) {
-            const tables = [...doc.querySelectorAll("table")];
-
-            if (!tables.length) {
-                return result("info",
-                    "לא נמצאו טבלאות.",
-                    "אין טבלאות לבדיקה בעמוד.");
-            }
-
-            const withoutHeaders = tables.filter(table => !table.querySelector("th"));
-
-            if (withoutHeaders.length) {
-                return result("review",
-                    `נמצאו ${withoutHeaders.length} טבלאות ללא כותרות th.`,
-                    "אם מדובר בטבלת נתונים, יש להגדיר כותרות מתאימות. אם מדובר בטבלה לצורכי עיצוב, ייתכן שאין צורך בכותרות.");
-            }
-
-            return result("success",
-                "נמצאו כותרות th בטבלאות.",
-                "בדקו ידנית שהכותרות מקושרות לתאים המתאימים ושמבנה הטבלה ברור.");
-        }
-    },
-
-    {
-        id: "media",
-        name: "כתוביות לתוכן וידאו",
-        category: "תמונות ומדיה",
-        run(doc) {
-            const videos = [...doc.querySelectorAll("video")];
-
-            if (!videos.length) {
-                return result("info",
-                    "לא נמצאו רכיבי וידאו.",
-                    "אין רכיבי video לבדיקה.");
-            }
-
-            const missing = videos.filter(video =>
-                !video.querySelector("track[kind='captions'], track[kind='subtitles']")
-            );
-
-            if (missing.length) {
-                return result("review",
-                    `נמצאו ${missing.length} סרטונים ללא track של כתוביות.`,
-                    "בדקו אם הסרטונים כוללים כתוביות או חלופה מתאימה. ייתכן שהכתוביות מסופקות בדרך אחרת.");
-            }
-
-            return result("success",
-                "נמצאו מסלולי כתוביות בסרטונים.",
-                "בדקו שהכתוביות קיימות, מסונכרנות ומדויקות.");
-        }
-    },
-
-    {
-        id: "contrast",
-        name: "ניגודיות צבעים",
-        category: "צבעים ונראות",
-        run(doc) {
-            return checkContrast(doc);
-        }
-    },
-
-    {
-        id: "skipLink",
-        name: "קישור דילוג לתוכן",
-        category: "ניווט מקלדת",
-        run(doc) {
-            const links = [...doc.querySelectorAll("a[href]")];
-
-            const skipLinks = links.filter(link => {
-                const text = link.textContent.toLowerCase();
+            return links.some(link => {
+                const text = (link.textContent || "").trim().toLowerCase();
                 const href = link.getAttribute("href");
 
-                return (
+                const looksLikeSkipLink =
                     text.includes("דלג") ||
-                    text.includes("skip") ||
-                    href?.startsWith("#main") ||
-                    href?.startsWith("#content")
-                );
-            });
+                    text.includes("דילוג") ||
+                    text.includes("skip");
 
-            if (!skipLinks.length) {
-                return result("review",
-                    "לא זוהה קישור דילוג לתוכן.",
-                    "קישור דילוג יכול לסייע למשתמשי מקלדת לעקוף אזורי ניווט חוזרים. היעדרו אינו מוכיח לבדו שהעמוד אינו נגיש, אך מומלץ לבדוק את אפשרויות הדילוג הקיימות.");
-            }
+                if (!looksLikeSkipLink || !href || href === "#") {
+                    return false;
+                }
 
-            return result("success",
-                "נמצא קישור שעשוי לשמש לדילוג לתוכן.",
-                "בדקו שהקישור מוביל לאזור התוכן הראשי ושהוא נגיש למשתמשי מקלדת.");
-        }
-    }
+                const targetId = href.substring(1);
 
-];
-
-function result(status, description, fix, meta = "") {
-    return { status, description, fix, meta };
-}
-
-/* --------------------------------------------------
-   צבעים וחישוב ניגודיות
--------------------------------------------------- */
-
-function parseColor(value) {
-    if (!value) return null;
-
-    value = value.trim().toLowerCase();
-
-    const named = {
-        black: "#000000",
-        white: "#ffffff",
-        red: "#ff0000",
-        blue: "#0000ff",
-        green: "#008000",
-        gray: "#808080",
-        grey: "#808080",
-        yellow: "#ffff00",
-        navy: "#000080",
-        purple: "#800080",
-        orange: "#ffa500",
-        transparent: "transparent"
-    };
-
-    if (named[value]) value = named[value];
-
-    if (value === "transparent") {
-        return { r: 0, g: 0, b: 0, a: 0 };
-    }
-
-    let match = value.match(/^#([0-9a-f]{3})$/i);
-
-    if (match) {
-        const hex = match[1];
-        return {
-            r: parseInt(hex[0] + hex[0], 16),
-            g: parseInt(hex[1] + hex[1], 16),
-            b: parseInt(hex[2] + hex[2], 16),
-            a: 1
-        };
-    }
-
-    match = value.match(/^#([0-9a-f]{6})$/i);
-
-    if (match) {
-        const hex = match[1];
-        return {
-            r: parseInt(hex.substring(0, 2), 16),
-            g: parseInt(hex.substring(2, 4), 16),
-            b: parseInt(hex.substring(4, 6), 16),
-            a: 1
-        };
-    }
-
-    match = value.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:\s*[,/]\s*([\d.]+%?))?\s*\)$/);
-
-    if (match) {
-        let alpha = match[4] === undefined ? 1 : parseFloat(match[4]);
-
-        if (match[4]?.includes("%")) {
-            alpha /= 100;
-        }
-
-        return {
-            r: Number(match[1]),
-            g: Number(match[2]),
-            b: Number(match[3]),
-            a: Math.max(0, Math.min(1, alpha))
-        };
-    }
-
-    return null;
-}
-
-function compositeColors(foreground, background) {
-    const alpha = foreground.a ?? 1;
-
-    return {
-        r: foreground.r * alpha + background.r * (1 - alpha),
-        g: foreground.g * alpha + background.g * (1 - alpha),
-        b: foreground.b * alpha + background.b * (1 - alpha),
-        a: 1
-    };
-}
-
-function luminance(color) {
-    const channels = [color.r, color.g, color.b].map(value => {
-        const channel = value / 255;
-        return channel <= 0.04045
-            ? channel / 12.92
-            : Math.pow((channel + 0.055) / 1.055, 2.4);
-    });
-
-    return (
-        0.2126 * channels[0] +
-        0.7152 * channels[1] +
-        0.0722 * channels[2]
-    );
-}
-
-function contrastRatio(color1, color2) {
-    const l1 = luminance(color1);
-    const l2 = luminance(color2);
-
-    return (Math.max(l1, l2) + 0.05) /
-           (Math.min(l1, l2) + 0.05);
-}
-
-function colorToHex(color) {
-    return "#" + [color.r, color.g, color.b]
-        .map(value => Math.round(value).toString(16).padStart(2, "0"))
-        .join("");
-}
-
-function getSimpleCssRules(doc) {
-    const rules = [];
-
-    [...doc.querySelectorAll("style")].forEach(style => {
-        const css = style.textContent || "";
-        const regex = /([^{}]+)\{([^{}]+)\}/g;
-        let match;
-
-        while ((match = regex.exec(css)) !== null) {
-            const selectors = match[1].split(",");
-
-            selectors.forEach(selector => {
-                selector = selector.trim();
-
-                if (!selector || selector.includes("@") ||
-                    selector.includes(":") ||
-                    selector.includes("::")) return;
-
-                const declarations = {};
-
-                match[2].split(";").forEach(declaration => {
-                    const parts = declaration.split(":");
-
-                    if (parts.length < 2) return;
-
-                    const property = parts.shift().trim().toLowerCase();
-                    const value = parts.join(":").trim();
-
-                    if (property === "color" ||
-                        property === "background-color" ||
-                        property === "font-size" ||
-                        property === "font-weight") {
-                        declarations[property] = value;
-                    }
-                });
-
-                if (Object.keys(declarations).length) {
-                    rules.push({ selector, declarations });
+                try {
+                    return !!doc.getElementById(decodeURIComponent(targetId));
+                } catch {
+                    return !!doc.getElementById(targetId);
                 }
             });
-        }
-    });
+        },
+        message: "קישור דילוג לתוכן",
+        success: "נמצא קישור דילוג שמפנה ליעד קיים בעמוד.",
+        fix: "שקלו להוסיף בתחילת העמוד קישור שמאפשר לדלג ישירות לתוכן המרכזי."
+    },
 
-    return rules;
-}
+    tableHeaders: {
+        check: (doc) => {
+            const tables = [...doc.querySelectorAll("table")];
 
-function getDeclaredProperty(el, property, rules) {
-    let value = null;
+            return tables.every(table => {
+                const hasDataHeaders = !!table.querySelector("th, [role='columnheader'], [role='rowheader']");
+                const hasDataRole = table.getAttribute("role") === "table" ||
+                                    table.getAttribute("role") === "grid";
 
-    rules.forEach(rule => {
-        try {
-            if (el.matches(rule.selector) &&
-                rule.declarations[property] !== undefined) {
-                value = rule.declarations[property];
-            }
-        } catch (e) {}
-    });
+                const isLayoutTable = table.getAttribute("role") === "presentation" ||
+                                      table.getAttribute("role") === "none";
 
-    const inline = el.getAttribute("style");
+                if (isLayoutTable) return true;
 
-    if (inline) {
-        const match = inline.match(
-            new RegExp("(?:^|;)\\s*" + property + "\\s*:\\s*([^;]+)", "i")
-        );
+                if (!hasDataHeaders && !hasDataRole) {
+                    return false;
+                }
 
-        if (match) value = match[1].trim();
+                return hasDataHeaders;
+            });
+        },
+        message: "כותרות בטבלאות",
+        success: "לא נמצאו טבלאות ללא כותרות מזוהות.",
+        fix: "בטבלאות נתונים, הגדירו כותרות באמצעות th וקשרו אותן לתאים המתאימים. טבלאות פריסה אינן מחויבות בכותרות."
     }
+};
 
-    return value;
-}
-
-function getExplicitTextColor(el, rules) {
-    let current = el;
-
-    while (current && current.nodeType === 1) {
-        const value = getDeclaredProperty(current, "color", rules);
-
-        if (value) {
-            const color = parseColor(value);
-            if (color && color.a > 0) return color;
-        }
-
-        current = current.parentElement;
-    }
-
-    return null;
-}
-
-function getExplicitBackground(el, rules) {
-    let current = el;
-
-    while (current && current.nodeType === 1) {
-        const value = getDeclaredProperty(current, "background-color", rules);
-
-        if (value) {
-            const color = parseColor(value);
-
-            if (color && color.a === 1) {
-                return color;
-            }
-        }
-
-        current = current.parentElement;
-    }
-
-    return null;
-}
-
-function checkContrast(doc) {
-    const rules = getSimpleCssRules(doc);
-
-    const candidates = [...doc.querySelectorAll(
-        "p, span, a, button, label, li, td, th, h1, h2, h3, h4, h5, h6"
-    )].filter(el => el.textContent.trim());
-
-    if (!candidates.length) {
-        return result("info",
-            "לא נמצאו רכיבי טקסט מתאימים לבדיקה.",
-            "אין מספיק מידע לחישוב ניגודיות.");
-    }
-
-    let checked = 0;
-    let failures = 0;
-    const examples = [];
-
-    candidates.forEach(el => {
-        const foreground = getExplicitTextColor(el, rules);
-        const background = getExplicitBackground(el, rules);
-
-        if (!foreground || !background) return;
-
-        const ratio = contrastRatio(foreground, background);
-        checked++;
-
-        const size = getDeclaredProperty(el, "font-size", rules);
-        const weight = getDeclaredProperty(el, "font-weight", rules);
-
-        const fontSize = size ? parseFloat(size) : 0;
-        const bold = weight === "bold" || Number(weight) >= 700;
-
-        const largeText = fontSize >= 24 ||
-            (fontSize >= 18.66 && bold);
-
-        const required = largeText ? 3 : 4.5;
-
-        if (ratio < required) {
-            failures++;
-
-            if (examples.length < 5) {
-                examples.push(
-                    `${el.tagName.toLowerCase()}: ${ratio.toFixed(2)}:1 (נדרש ${required}:1)`
-                );
-            }
-        }
-    });
-
-    if (!checked) {
-        return result("review",
-            "לא ניתן לחשב יחס ניגודיות באופן אמין.",
-            "לא נמצאו מספיק הגדרות צבע מפורשות שניתן לנתח. בדקו את הניגודיות בדפדפן באמצעות כלי ייעודי.",
-            "הבדיקה אינה מזהה באופן מלא צבעים שמגיעים מקובצי CSS חיצוניים, משתני CSS, תמונות רקע, שקיפויות או סגנונות דינמיים.");
-    }
-
-    if (failures) {
-        return result("review",
-            `נמצאו ${failures} רכיבי טקסט עם יחס ניגודיות נמוך מהסף בבדיקה הראשונית.`,
-            "בדקו את הצבעים בדפדפן אמיתי. יחס הניגודיות המומלץ הוא לפחות 4.5:1 לטקסט רגיל ו-3:1 לטקסט גדול.",
-            `רכיבים שנבדקו: ${checked}. דוגמאות: ${examples.join(" | ")}`);
-    }
-
-    return result("review",
-        `נבדקו ${checked} רכיבי טקסט ולא נמצאו חריגות בחישוב הראשוני.`,
-        "אין לראות בכך אישור לניגודיות תקינה בכל העמוד. החישוב מוגבל לצבעים מפורשים שניתן לזהות בקוד.",
-        "יש לבדוק גם מצבי hover, focus, disabled, תמונות רקע, שקיפויות ותוכן דינמי.");
-}
-
-/* --------------------------------------------------
-   הרצת הבדיקות
--------------------------------------------------- */
-
+/*
+ * טעינת האתר דרך Corsproxy.io
+ */
 async function fetchAndCheckPage() {
-    const input = document.getElementById("url");
+
+    const urlInput = document.getElementById("url").value.trim();
     const report = document.getElementById("report");
     const loading = document.getElementById("loading");
     const downloadBtn = document.getElementById("downloadBtn");
-    const checkBtn = document.getElementById("checkBtn");
-    const status = document.getElementById("statusMessage");
+    const scoreContainer = document.getElementById("scoreContainer");
 
-    const rawUrl = input.value.trim();
-
-    report.innerHTML = "";
-    status.textContent = "";
-    downloadBtn.style.display = "none";
-    lastReportData = null;
-
-    let parsedUrl;
-
-    try {
-        parsedUrl = new URL(rawUrl);
-
-        if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-            throw new Error("כתובת לא תקינה");
-        }
-    } catch (e) {
-        status.className = "status-error";
-        status.textContent = "נא להזין כתובת אתר תקינה שמתחילה ב-https:// או http://.";
+    if (!urlInput) {
+        alert("אנא הזינו כתובת URL");
         return;
     }
 
-    loading.style.display = "block";
-    checkBtn.disabled = true;
-    checkBtn.textContent = "הבדיקה מתבצעת...";
+    let targetUrl;
 
     try {
-        const proxyUrl = "https://api.allorigins.win/get?url=";
+        targetUrl = new URL(
+            /^https?:\/\//i.test(urlInput)
+                ? urlInput
+                : "https://" + urlInput
+        );
+
+        if (!["http:", "https:"].includes(targetUrl.protocol)) {
+            throw new Error("כתובת לא תקינה");
+        }
+
+    } catch (error) {
+        alert("אנא הזינו כתובת אתר תקינה");
+        return;
+    }
+
+    report.innerHTML = "";
+    scoreContainer.innerHTML = "";
+    loading.style.display = "block";
+    downloadBtn.style.display = "none";
+
+    try {
+
+        const params = new URLSearchParams({
+            key: CORSPROXY_API_KEY,
+            url: targetUrl.href
+        });
+
         const response = await fetch(
-            proxyUrl + encodeURIComponent(parsedUrl.href)
+            "https://corsproxy.io/?" + params
         );
 
         if (!response.ok) {
-            throw new Error("לא ניתן לקבל את העמוד דרך שירות התיווך.");
+            throw new Error(
+                "HTTP " + response.status + ": " + await response.text()
+            );
         }
 
-        const data = await response.json();
+        const html = await response.text();
 
-        if (!data.contents || !data.contents.trim()) {
-            throw new Error("לא התקבל תוכן HTML מהכתובת.");
+        if (!html || !html.trim()) {
+            throw new Error("האתר החזיר תוכן ריק");
         }
 
         const parser = new DOMParser();
-        const doc = parser.parseFromString(data.contents, "text/html");
+        const doc = parser.parseFromString(html, "text/html");
 
-        const results = accessibilityChecks.map(check => {
-            try {
-                return {
-                    id: check.id,
-                    name: check.name,
-                    category: check.category,
-                    ...check.run(doc)
-                };
-            } catch (error) {
-                return {
-                    id: check.id,
-                    name: check.name,
-                    category: check.category,
-                    status: "review",
-                    description: "לא ניתן היה להשלים את הבדיקה.",
-                    fix: "מומלץ לבדוק את הנושא ידנית."
-                };
-            }
-        });
-
-        lastReportData = {
-            url: parsedUrl.href,
-            date: new Date().toLocaleString("he-IL"),
-            results
-        };
-
-        renderReport(lastReportData);
+        runAccessibilityCheck(doc, targetUrl.href);
 
         downloadBtn.style.display = "inline-block";
 
-        status.className = "status-success";
-        status.textContent = "הבדיקה הסתיימה. ניתן לעיין בממצאים ולהוריד את הדוח.";
-
     } catch (error) {
-        report.innerHTML = `
-            <div class="report-item error">
-                <div class="report-icon">!</div>
-                <div class="report-content">
-                    <div class="report-title">לא ניתן להשלים את הבדיקה</div>
-                    <div class="report-description"></div>
-                </div>
-            </div>
-        `;
 
-        report.querySelector(".report-description").textContent =
-            error.message || "אירעה שגיאה בעת טעינת העמוד.";
+        console.error("Accessibility scan error:", error);
 
-        status.className = "status-error";
-        status.textContent =
-            "ייתכן שהאתר אינו מאפשר גישה דרך שירות התיווך, או שהשירות אינו זמין כרגע.";
+        let errorMessage = "לא ניתן לטעון את האתר. נסו שוב מאוחר יותר.";
+
+        if (String(error.message).includes("401")) {
+            errorMessage = "מפתח ה-API אינו תקין או שאינו פעיל.";
+        } else if (String(error.message).includes("403")) {
+            errorMessage = "הגישה נדחתה. בדקו את הגדרות החשבון ואת הרשאות המפתח.";
+        } else if (String(error.message).includes("429")) {
+            errorMessage = "מכסת הבקשות לשירות הפרוקסי נוצלה. נסו שוב מאוחר יותר.";
+        } else if (String(error.message).includes("404")) {
+            errorMessage = "העמוד המבוקש לא נמצא.";
+        }
+
+        const errorItem = document.createElement("div");
+        errorItem.className = "report-item error";
+
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent = "❌";
+
+        const content = document.createElement("div");
+        content.className = "content";
+
+        const heading = document.createElement("strong");
+        heading.textContent = "לא ניתן להשלים את הבדיקה";
+
+        const paragraph = document.createElement("p");
+        paragraph.textContent = errorMessage;
+
+        content.append(heading, paragraph);
+        errorItem.append(icon, content);
+        report.appendChild(errorItem);
+
     } finally {
         loading.style.display = "none";
-        checkBtn.disabled = false;
-        checkBtn.textContent = "בדיקת נגישות";
     }
 }
 
-/* --------------------------------------------------
-   הצגת הדוח
--------------------------------------------------- */
+/*
+ * הפעלת בדיקות הנגישות והצגת התוצאות.
+ */
+function runAccessibilityCheck(doc, pageUrl) {
 
-function renderReport(data) {
     const report = document.getElementById("report");
-
-    const success = data.results.filter(r => r.status === "success").length;
-    const errors = data.results.filter(r => r.status === "error").length;
-    const reviews = data.results.filter(r => r.status === "review").length;
-    const info = data.results.filter(r => r.status === "info").length;
+    const scoreContainer = document.getElementById("scoreContainer");
 
     report.innerHTML = "";
 
-    const summary = document.createElement("div");
-    summary.className = "summary-container";
+    const results = [];
 
-    summary.innerHTML = `
-        <h2>סיכום בדיקת הנגישות</h2>
-        <div class="summary-grid">
-            <div class="summary-box success">
-                <span class="summary-number">${success}</span>
-                <span class="summary-label">בדיקות תקינות</span>
+    for (const [key, check] of Object.entries(accessibilityChecks)) {
+
+        let passed = false;
+
+        try {
+            passed = !!check.check(doc);
+        } catch (error) {
+            console.warn("Check failed:", key, error);
+            passed = false;
+        }
+
+        results.push({
+            passed,
+            message: check.message,
+            explanation: passed ? check.success : check.fix
+        });
+    }
+
+    /*
+     * בדיקת ניגודיות אינה מתבצעת כאן.
+     * DOMParser אינו מריץ את CSS של האתר ואינו מספק
+     * חישוב אמין של צבעי טקסט ורקע.
+     */
+    results.push({
+        passed: null,
+        message: "ניגודיות צבעים",
+        explanation: "לא ניתן לחשב יחס ניגודיות באופן אמין מתוך HTML בלבד. יש לבדוק את צבעי הטקסט והרקע בפועל באמצעות כלי ייעודי."
+    });
+
+    const applicableResults = results.filter(result => result.passed !== null);
+    const passedCount = applicableResults.filter(result => result.passed).length;
+
+    const score = applicableResults.length
+        ? Math.round((passedCount / applicableResults.length) * 100)
+        : 0;
+
+    const scoreBgColor =
+        score >= 80 ? "#28a745" :
+        score >= 60 ? "#ffc107" :
+        "#dc3545";
+
+    scoreContainer.innerHTML = `
+        <div class="score-container">
+            <div class="score-circle" style="background-color:${scoreBgColor}">
+                ${score}
             </div>
-            <div class="summary-box error">
-                <span class="summary-number">${errors}</span>
-                <span class="summary-label">ממצאים לתיקון</span>
-            </div>
-            <div class="summary-box review">
-                <span class="summary-number">${reviews}</span>
-                <span class="summary-label">דורש בדיקה ידנית</span>
-            </div>
+            <p class="score-caption">
+                ${passedCount} מתוך ${applicableResults.length} בדיקות עברו בהצלחה
+            </p>
+            <p class="score-caption">
+                בדיקות שלא ניתן לבצע: ${results.length - applicableResults.length}
+            </p>
         </div>
-        <p style="margin-top:12px;font-size:13px;color:#667085">
-            ${info} בדיקות מידע נוספות.
-        </p>
     `;
 
-    report.appendChild(summary);
+    results.forEach(result => {
 
-    const categories = [...new Set(data.results.map(r => r.category))];
+        const item = document.createElement("div");
 
-    categories.forEach(category => {
-        const section = document.createElement("section");
-        section.className = "report-section";
+        if (result.passed === null) {
+            item.className = "report-item warning";
+        } else {
+            item.className = result.passed
+                ? "report-item success"
+                : "report-item error";
+        }
 
-        const heading = document.createElement("h2");
-        heading.textContent = category;
-        section.appendChild(heading);
+        const icon = document.createElement("span");
+        icon.className = "icon";
+        icon.textContent =
+            result.passed === null ? "⚠️" :
+            result.passed ? "✅" : "❌";
 
-        data.results
-            .filter(r => r.category === category)
-            .forEach(item => {
-                section.appendChild(createReportItem(item));
-            });
+        const content = document.createElement("div");
+        content.className = "content";
 
-        report.appendChild(section);
+        const title = document.createElement("strong");
+        title.textContent = result.message;
+
+        const suggestion = document.createElement("div");
+        suggestion.className = "fix-suggestion";
+        suggestion.textContent = result.explanation;
+
+        content.append(title, suggestion);
+        item.append(icon, content);
+
+        report.appendChild(item);
     });
 
-    const disclaimer = document.createElement("div");
-    disclaimer.className = "report-disclaimer";
-
-    disclaimer.innerHTML = `
-        <strong>חשוב לדעת:</strong>
-        תוצאות הבדיקה מתייחסות לקוד ה-HTML שהתקבל בלבד.
-        בדיקה אוטומטית אינה יכולה להבטיח נגישות מלאה או עמידה בתקן.
-        מומלץ לבצע בדיקות ידניות, בדיקות מקלדת ובדיקות באמצעות קורא מסך.
-    `;
-
-    report.appendChild(disclaimer);
+    const testedUrl = document.createElement("p");
+    testedUrl.className = "notice";
+    testedUrl.textContent = "כתובת שנבדקה: " + pageUrl;
+    report.prepend(testedUrl);
 }
 
-function createReportItem(item) {
-    const wrapper = document.createElement("div");
-    wrapper.className = "report-item " + item.status;
-
-    const icons = {
-        success: "✓",
-        error: "!",
-        review: "?",
-        info: "i"
-    };
-
-    const icon = document.createElement("div");
-    icon.className = "report-icon";
-    icon.textContent = icons[item.status] || "i";
-
-    const content = document.createElement("div");
-    content.className = "report-content";
-
-    const tag = document.createElement("span");
-    tag.className = "report-tag " + item.status;
-    tag.textContent = statusLabels[item.status];
-
-    const title = document.createElement("div");
-    title.className = "report-title";
-    title.textContent = item.name;
-
-    const description = document.createElement("div");
-    description.className = "report-description";
-    description.textContent = item.description;
-
-    content.appendChild(tag);
-    content.appendChild(title);
-    content.appendChild(description);
-
-    if (item.fix) {
-        const fix = document.createElement("div");
-        fix.className = "report-fix";
-
-        const label = document.createElement("strong");
-        label.textContent = item.status === "success"
-            ? "המלצה: "
-            : "מה כדאי לעשות: ";
-
-        fix.appendChild(label);
-        fix.appendChild(document.createTextNode(item.fix));
-
-        content.appendChild(fix);
-    }
-
-    if (item.meta) {
-        const meta = document.createElement("div");
-        meta.className = "report-meta";
-        meta.textContent = item.meta;
-        content.appendChild(meta);
-    }
-
-    wrapper.appendChild(icon);
-    wrapper.appendChild(content);
-
-    return wrapper;
-}
-
-/* --------------------------------------------------
-   הפקת PDF
--------------------------------------------------- */
-
+/*
+ * יצירת PDF של תוצאות הבדיקה.
+ */
 async function generatePDF() {
-    if (!lastReportData) {
-        alert("אין דוח זמין להורדה.");
+
+    const printContainer = document.getElementById("printContainer");
+    const scoreElement = document.querySelector(".score-circle");
+    const reportElement = document.getElementById("report");
+
+    if (!scoreElement || !reportElement.querySelector(".report-item")) {
+        alert("יש לבצע בדיקה לפני הורדת הדוח.");
         return;
     }
 
-    if (!window.jspdf || !window.jspdf.jsPDF) {
-        alert("לא ניתן לטעון את ספריית יצירת ה-PDF. נסו שוב מאוחר יותר.");
-        return;
-    }
+    document.getElementById("printScore").innerHTML = `
+        <h2>דוח בדיקת נגישות</h2>
+        <h3>ציון בדיקה: ${scoreElement.textContent.trim()}</h3>
+        <p>הדוח מציג ממצאים ראשוניים בלבד ואינו מהווה אישור לעמידה בדרישות הנגישות.</p>
+    `;
 
-    const { jsPDF } = window.jspdf;
+    const printReport = document.getElementById("printReport");
+    printReport.innerHTML = "";
 
-    const pdf = new jsPDF({
-        orientation: "portrait",
-        unit: "mm",
-        format: "a4"
+    const items = reportElement.querySelectorAll(".report-item");
+
+    items.forEach(item => {
+
+        const isPassed = item.classList.contains("success");
+        const isWarning = item.classList.contains("warning");
+
+        const message = item.querySelector(".content strong")?.textContent || "";
+        const fix = item.querySelector(".fix-suggestion")?.textContent || "";
+
+        const newItem = document.createElement("div");
+        newItem.style.marginBottom = "15px";
+        newItem.style.padding = "12px";
+        newItem.style.borderBottom = "1px solid #ddd";
+
+        const heading = document.createElement("strong");
+        heading.textContent =
+            (isWarning ? "⚠ " : isPassed ? "✓ " : "✗ ") + message;
+
+        const description = document.createElement("p");
+        description.style.marginTop = "5px";
+        description.style.color = "#555";
+        description.textContent = fix;
+
+        newItem.append(heading, description);
+        printReport.appendChild(newItem);
     });
 
-    const pageWidth = pdf.internal.pageSize.getWidth();
-    const pageHeight = pdf.internal.pageSize.getHeight();
+    printContainer.style.display = "block";
 
-    const margin = 15;
-    const contentWidth = pageWidth - margin * 2;
-    let y = 18;
+    try {
 
-    function addText(text, options = {}) {
-        const fontSize = options.fontSize || 10;
-        const color = options.color || [45, 52, 54];
-        const bold = options.bold || false;
-        const lineHeight = options.lineHeight || 5;
+        const canvas = await html2canvas(printContainer, {
+            scale: 2,
+            useCORS: true,
+            logging: false,
+            windowWidth: 800
+        });
 
-        pdf.setFont("helvetica", bold ? "bold" : "normal");
-        pdf.setFontSize(fontSize);
-        pdf.setTextColor(...color);
+        const imgData = canvas.toDataURL("image/png");
+        const { jsPDF } = window.jspdf;
 
-        const lines = pdf.splitTextToSize(
-            String(text),
-            contentWidth
-        );
+        const pdf = new jsPDF({
+            orientation: "portrait",
+            unit: "mm",
+            format: "a4"
+        });
 
-        const requiredHeight = lines.length * lineHeight + 2;
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
 
-        if (y + requiredHeight > pageHeight - 15) {
+        const imageWidth = pdfWidth;
+        const imageHeight = (canvas.height * imageWidth) / canvas.width;
+
+        let heightLeft = imageHeight;
+        let position = 0;
+
+        pdf.addImage(imgData, "PNG", 0, position, imageWidth, imageHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+            position = heightLeft - imageHeight;
             pdf.addPage();
-            y = 18;
+            pdf.addImage(imgData, "PNG", 0, position, imageWidth, imageHeight);
+            heightLeft -= pdfHeight;
         }
 
-        pdf.text(lines, pageWidth - margin, y, {
-            align: "right",
-            isInputRtl: true
-        });
+        pdf.save("דוח-נגישות.pdf");
 
-        y += requiredHeight;
+    } catch (error) {
+
+        console.error("PDF generation error:", error);
+        alert("אירעה שגיאה ביצירת קובץ ה-PDF.");
+
+    } finally {
+        printContainer.style.display = "none";
     }
-
-    function addLine() {
-        if (y + 5 > pageHeight - 15) {
-            pdf.addPage();
-            y = 18;
-        }
-
-        pdf.setDrawColor(220, 225, 230);
-        pdf.line(margin, y, pageWidth - margin, y);
-        y += 7;
-    }
-
-    addText("דוח בדיקת נגישות", {
-        fontSize: 18,
-        bold: true,
-        color: [38, 50, 71],
-        lineHeight: 8
-    });
-
-    addText("כתובת: " + lastReportData.url, {
-        fontSize: 8,
-        color: [80, 90, 100]
-    });
-
-    addText("מועד הבדיקה: " + lastReportData.date, {
-        fontSize: 9
-    });
-
-    addLine();
-
-    const results = lastReportData.results;
-
-    const success = results.filter(r => r.status === "success").length;
-    const errors = results.filter(r => r.status === "error").length;
-    const reviews = results.filter(r => r.status === "review").length;
-    const info = results.filter(r => r.status === "info").length;
-
-    addText("סיכום ממצאים", {
-        fontSize: 14,
-        bold: true
-    });
-
-    addText("בדיקות תקינות: " + success);
-    addText("ממצאים לתיקון: " + errors);
-    addText("בדיקות הדורשות בדיקה ידנית: " + reviews);
-    addText("בדיקות מידע: " + info);
-
-    addLine();
-
-    const categories = [...new Set(results.map(r => r.category))];
-
-    categories.forEach(category => {
-        addText(category, {
-            fontSize: 13,
-            bold: true,
-            color: [38, 50, 71]
-        });
-
-        results.filter(r => r.category === category).forEach(item => {
-            addText(
-                statusLabels[item.status] + ": " + item.name,
-                {
-                    fontSize: 10,
-                    bold: true,
-                    color: item.status === "error"
-                        ? [180, 35, 24]
-                        : item.status === "success"
-                        ? [22, 112, 58]
-                        : [145, 100, 0]
-                }
-            );
-
-            addText(item.description, {
-                fontSize: 9,
-                color: [65, 75, 85]
-            });
-
-            if (item.fix) {
-                addText("המלצה: " + item.fix, {
-                    fontSize: 9,
-                    color: [80, 90, 100]
-                });
-            }
-
-            if (item.meta) {
-                addText(item.meta, {
-                    fontSize: 8,
-                    color: [110, 110, 110]
-                });
-            }
-
-            y += 3;
-        });
-
-        addLine();
-    });
-
-    addText(
-        "הבהרה: זהו דוח בדיקה ראשונית המבוסס על קוד HTML שהתקבל. " +
-        "הבדיקה אינה מחליפה בדיקה ידנית, בדיקת מקלדת או בדיקה מקצועית, " +
-        "ואינה מהווה אישור לעמידה בתקן נגישות.",
-        {
-            fontSize: 9,
-            color: [90, 90, 90]
-        }
-    );
-
-    pdf.save("accessibility-report.pdf");
 }
-
-/* הפעלה גם באמצעות Enter בשדה הכתובת */
-document.getElementById("url").addEventListener("keydown", event => {
-    if (event.key === "Enter") {
-        fetchAndCheckPage();
-    }
-});
 </script>
-
 </body>
 </html>
